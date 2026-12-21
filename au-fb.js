@@ -92,7 +92,7 @@
   $('gForm').addEventListener('submit', async e => {
     e.preventDefault(); busy(true);
     try { await auth.signInWithEmailAndPassword($('gMail').value.trim(), $('gPw').value); }
-    catch (x) { busy(false); show('in', x.code === 'auth/too-many-requests' ? '何度も失敗したため、少し時間をおいてください。' : 'メールアドレスかパスワードがちがいます。'); }
+    catch (x) { busy(false); show('in', x.code === 'auth/too-many-requests' ? '何度も失敗したため、少し時間をおいてください。' : 'メールアドレスかパスワードがちがいます。Googleで作ったアカウントは「Googleでログイン」から入ってください。'); }
   });
   $('gReset').addEventListener('click', async () => {
     const m = $('gMail').value.trim();
@@ -101,6 +101,14 @@
     show('in', 'パスワードを決め直すメールを送りました（登録があるときだけ届きます）。');
   });
   $('gOut').addEventListener('click', () => window.auLogout());
+  $('gGoogle').addEventListener('click', async () => {
+    const pv = new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' }); busy(true, 'Googleで確かめています…');
+    try { await auth.signInWithPopup(pv); }
+    catch (x) {
+      if (x.code === 'auth/popup-blocked' || x.code === 'auth/operation-not-supported-in-this-environment') { try { await auth.signInWithRedirect(pv); return; } catch (y) { x = y; } }
+      busy(false); if (x.code !== 'auth/popup-closed-by-user' && x.code !== 'auth/cancelled-popup-request') show('in', 'Googleでログインできませんでした（' + (x.code || '') + '）。');
+    }
+  });
   $('gVer').addEventListener('click', async () => { try { await me.sendEmailVerification({ url: location.origin + '/' }); show('ver', '確認のメールを送りました。リンクを開いてから、もう一度ログインしてください。'); } catch (x) { show('ver', '少し時間をおいてください。'); } });
 
   auth.onAuthStateChanged(async u => {
