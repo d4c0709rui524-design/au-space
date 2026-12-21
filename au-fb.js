@@ -78,53 +78,103 @@
     if (role) { try { await window.auFn('adminAdmins', { set: { email, role } }); } catch (e) { return { ok: true, roleErr: e.message }; } }
     return { ok: true };
   };
+  window.auApprove = async (uid, email, n) => { await fs.doc('ausMembers/' + uid).set({ n, email: low(email), at: Date.now() }); await fs.doc('ausRequests/' + uid).delete().catch(() => {}); };
+  window.auReject = async uid => fs.doc('ausRequests/' + uid).delete();
   window.auRemove = async (uid, email) => { if (uid) await fs.doc('ausMembers/' + uid).delete(); if (email) await fs.doc('ausInvites/' + low(email)).delete().catch(() => {}); };
   window.auWatchTeam = f => {
-    let M = {}, I = {};
-    const out = () => f(M, I);
+    let M = {}, I = {}, R = {};
+    const out = () => f(M, I, R);
     fs.collection('ausMembers').onSnapshot(s => { M = {}; s.docs.forEach(d => M[d.id] = d.data()); out(); }, () => {});
-    if (window.auMe().owner) fs.collection('ausInvites').onSnapshot(s => { I = {}; s.docs.forEach(d => I[d.id] = d.data()); out(); }, () => {});
+    if (window.auMe().owner) { fs.collection('ausInvites').onSnapshot(s => { I = {}; s.docs.forEach(d => I[d.id] = d.data()); out(); }, () => {}); fs.collection('ausRequests').onSnapshot(s => { R = {}; s.docs.forEach(d => R[d.id] = d.data()); out(); }, () => {}); }
   };
 
-  /* ---------- ログイン画面 ---------- */
-  const gate = $('gate'), show = (v, msg) => { gate.hidden = false; gate.dataset.v = v; $('gMsg').textContent = msg || ''; $('gMsg').hidden = !msg; };
-  const busy = (b, t) => { const btn = $('gGo'); btn.disabled = b; btn.textContent = b ? t || '確かめています…' : 'ログイン'; };
+  /* ---------- ログイン画面（ログイン・新規登録・メール確認・承認待ち） ---------- */
+  const gate = $('gate');
+  const show = (v, msg, good) => { gate.hidden = false; gate.dataset.v = v; const m = $('gMsg'); m.textContent = msg || ''; m.hidden = !msg; m.classList.toggle('ok', !!good); $('tIn').setAttribute('aria-selected', v === 'in'); $('tUp').setAttribute('aria-selected', v === 'up'); };
+  const say = (msg, good) => show(gate.dataset.v, msg, good);
+  const hold = (id, b, t) => { const x = $(id); if (!x.dataset.t) x.dataset.t = x.textContent; x.disabled = b; x.textContent = b ? t : x.dataset.t; };
+  const ERR = { 'auth/invalid-email': 'メールアドレスの形がちがいます。', 'auth/invalid-credential': 'メールアドレスかパスワードがちがいます。Googleで作ったアカウントなら「Googleで続ける」から入ってください。', 'auth/wrong-password': 'パスワードがちがいます。', 'auth/user-not-found': 'このメールアドレスは登録されていません。「新規登録」から登録してください。', 'auth/email-already-in-use': 'このメールアドレスはもう登録されています。「ログイン」から入るか、「パスワードを忘れた」で決め直してください。', 'auth/weak-password': 'パスワードは8文字以上にしてください。', 'auth/too-many-requests': '何度も失敗したため、少し時間をおいてください。', 'auth/network-request-failed': 'インターネットにつながっていません。電波のよい所でもう一度。', 'auth/user-disabled': 'このアカウントは止められています。小西さんに確かめてください。', 'auth/popup-blocked': 'ポップアップが止められました。もう一度押してください。', 'auth/unauthorized-domain': 'このアドレスではログインできない設定です。小西さんに伝えてください。' };
+  const errMsg = x => ERR[x && x.code] || ('うまくいきませんでした（' + ((x && x.code) || 'error') + '）。もう一度お試しください。');
+  const inApp = /Line\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(navigator.userAgent);
+  $('gApp').hidden = !inApp;
+  $('gCopy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.origin + '/'); say('URLをコピーしました。SafariやChromeに貼り付けて開いてください。', true); } catch (e) { say(location.origin + '/ をSafariやChromeで開いてください。'); } });
+  $('tIn').addEventListener('click', () => show('in')); $('tUp').addEventListener('click', () => show('up'));
+  document.querySelectorAll('.pwv').forEach(b => b.addEventListener('click', () => { const i = $(b.dataset.pw), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? '隠す' : '表示'; }));
+  try { const m = localStorage.auMail; if (m) $('gMail').value = m; } catch (e) {}
   $('gForm').addEventListener('submit', async e => {
-    e.preventDefault(); busy(true);
-    try { await auth.signInWithEmailAndPassword($('gMail').value.trim(), $('gPw').value); }
-    catch (x) { busy(false); show('in', x.code === 'auth/too-many-requests' ? '何度も失敗したため、少し時間をおいてください。' : 'メールアドレスかパスワードがちがいます。Googleで作ったアカウントは「Googleでログイン」から入ってください。'); }
+    e.preventDefault(); const m = $('gMail').value.trim(), pw = $('gPw').value;
+    if (!m || !pw) { say('メールアドレスとパスワードを入れてください。'); return; }
+    hold('gGo', true, 'ログインしています…');
+    try { await auth.signInWithEmailAndPassword(m, pw); try { localStorage.auMail = m; } catch (e) {} }
+    catch (x) { say(errMsg(x)); } finally { hold('gGo', false); }
+  });
+  $('uForm').addEventListener('submit', async e => {
+    e.preventDefault(); const n = $('uName').value.trim(), m = $('uMail').value.trim(), pw = $('uPw').value;
+    if (!n || !m || !pw) { say('名前・メールアドレス・パスワードを全部入れてください。'); return; }
+    if (pw.length < 8) { say('パスワードは8文字以上にしてください。'); return; }
+    if (pw !== $('uPw2').value) { say('2つのパスワードが同じではありません。'); return; }
+    hold('uGo', true, '登録しています…');
+    try {
+      const c = await auth.createUserWithEmailAndPassword(m, pw);
+      await c.user.updateProfile({ displayName: n }).catch(() => {});
+      await c.user.sendEmailVerification({ url: location.origin + '/' }).catch(() => {});
+      try { localStorage.auMail = m; } catch (e) {}
+      show('ver', '登録しました。確認のメールを送りました。', true); $('gWho').textContent = m;
+    } catch (x) { say(errMsg(x)); } finally { hold('uGo', false); }
   });
   $('gReset').addEventListener('click', async () => {
     const m = $('gMail').value.trim();
-    if (!m) { show('in', '先にメールアドレスを入れてください。'); $('gMail').focus(); return; }
-    try { await auth.sendPasswordResetEmail(m, { url: location.origin + '/' }); } catch (x) {}
-    show('in', 'パスワードを決め直すメールを送りました（登録があるときだけ届きます）。');
+    if (!m) { say('先にメールアドレスを入れてから押してください。'); $('gMail').focus(); return; }
+    try { await auth.sendPasswordResetEmail(m, { url: location.origin + '/' }); } catch (x) { if (x.code === 'auth/invalid-email') { say(errMsg(x)); return; } }
+    say('パスワードを決め直すメールを送りました（登録があるときだけ届きます）。届いたメールで新しいパスワードを決めてから、ログインしてください。', true);
   });
   $('gOut').addEventListener('click', () => window.auLogout());
+  auth.getRedirectResult().catch(x => { if (x && x.code) say(errMsg(x)); });
   $('gGoogle').addEventListener('click', async () => {
-    const pv = new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' }); busy(true, 'Googleで確かめています…');
+    if (inApp) { say('アプリの中のブラウザではGoogleのログインが使えません。SafariやChromeで開いてください。'); return; }
+    const pv = new firebase.auth.GoogleAuthProvider(); pv.setCustomParameters({ prompt: 'select_account' }); hold('gGoogle', true, 'Googleで確かめています…');
     try { await auth.signInWithPopup(pv); }
     catch (x) {
-      if (x.code === 'auth/popup-blocked' || x.code === 'auth/operation-not-supported-in-this-environment') { try { await auth.signInWithRedirect(pv); return; } catch (y) { x = y; } }
-      busy(false); if (x.code !== 'auth/popup-closed-by-user' && x.code !== 'auth/cancelled-popup-request') show('in', 'Googleでログインできませんでした（' + (x.code || '') + '）。');
-    }
+      if (x.code === 'auth/popup-blocked' || x.code === 'auth/operation-not-supported-in-this-environment' || x.code === 'auth/web-storage-unsupported') { try { await auth.signInWithRedirect(pv); return; } catch (y) { x = y; } }
+      if (x.code !== 'auth/popup-closed-by-user' && x.code !== 'auth/cancelled-popup-request') say(errMsg(x));
+    } finally { hold('gGoogle', false); }
   });
-  $('gVer').addEventListener('click', async () => { try { await me.sendEmailVerification({ url: location.origin + '/' }); show('ver', '確認のメールを送りました。リンクを開いてから、もう一度ログインしてください。'); } catch (x) { show('ver', '少し時間をおいてください。'); } });
+  $('gVer').addEventListener('click', async () => { try { await me.sendEmailVerification({ url: location.origin + '/' }); say('確認のメールをもう一度送りました。', true); } catch (x) { say(errMsg(x)); } });
+  $('gVerOk').addEventListener('click', async () => {
+    hold('gVerOk', true, '確かめています…');
+    try { await me.reload(); await me.getIdToken(true); if (auth.currentUser.emailVerified) enter(auth.currentUser); else say('まだ確認されていません。メールのリンクを開いてから押してください。'); }
+    catch (x) { say(errMsg(x)); } finally { hold('gVerOk', false); }
+  });
+  document.addEventListener('visibilitychange', async () => { if (!document.hidden && me && !me.emailVerified && gate.dataset.v === 'ver') { try { await me.reload(); if (auth.currentUser.emailVerified) { await me.getIdToken(true); enter(auth.currentUser); } } catch (e) {} } });
 
-  auth.onAuthStateChanged(async u => {
-    me = u;
-    if (!u) { busy(false); show('in'); return; }
-    if (!u.emailVerified) { show('ver', ''); $('gWho').textContent = u.email; return; }
+  let entered = false, waitUnsub = null;
+  async function enter(u) {
+    if (entered) return;
     const em = low(u.email), ref = fs.doc('ausMembers/' + u.uid);
     try {
       let s = await ref.get();
       if (!s.exists) {
-        if (em === OWNER) await ref.set({ n: '小西', email: em, at: Date.now() });
-        else { const inv = await fs.doc('ausInvites/' + em).get(); if (!inv.exists) throw { code: 'none' }; await ref.set({ n: inv.data().n, email: em, at: Date.now() }); }
-        s = await ref.get();
+        if (em === OWNER) { await ref.set({ n: '小西', email: em, at: Date.now() }); s = await ref.get(); }
+        else {
+          const inv = await fs.doc('ausInvites/' + em).get().catch(() => null);
+          if (inv && inv.exists) { await ref.set({ n: inv.data().n, email: em, at: Date.now() }); s = await ref.get(); }
+        }
       }
-      member = s.data();
+      if (!s.exists) {
+        await fs.doc('ausRequests/' + u.uid).set({ email: em, name: String(u.displayName || '').slice(0, 20), at: Date.now() }).catch(() => {});
+        $('gWho2').textContent = u.email; show('wait');
+        if (!waitUnsub) waitUnsub = ref.onSnapshot(d => { if (d.exists) { waitUnsub(); waitUnsub = null; enter(u); } }, () => {});
+        return;
+      }
+      entered = true; member = s.data();
       gate.hidden = true; document.body.dataset.who = member.n; ok();
-    } catch (x) { $('gWho').textContent = u.email; show('no', ''); }
+    } catch (x) { show('in', errMsg(x)); }
+  }
+  auth.onAuthStateChanged(u => {
+    me = u;
+    if (!u) { if (entered) location.reload(); show('in'); return; }
+    const pw = u.providerData.some(p => p.providerId === 'password') && !u.providerData.some(p => p.providerId === 'google.com');
+    if (pw && !u.emailVerified) { $('gWho').textContent = u.email; show('ver'); return; }
+    enter(u);
   });
 })();
