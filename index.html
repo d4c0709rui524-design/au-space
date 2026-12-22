@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="仕事スペース">
+<html lang="ja"><head><script>try{document.documentElement.dataset.theme=localStorage.auTheme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="仕事スペース">
 <title>ACTION U 仕事スペース</title>
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" id="mf" href="manifest.json"><script>if(location.hash.startsWith("#wall~l=")){try{let b=location.hash.slice(8).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";localStorage.setItem("auLetus",JSON.stringify({t:new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))),at:Date.now()}))}catch(e){}history.replaceState(null,"","#wall")}if(location.hash==="#mini"||location.hash==="#wall"){document.getElementById("mf").href="manifest-mini.json";document.title="やること"}</script><meta name="theme-color" content="#0b0b0b"><link rel="apple-touch-icon" href="i/au.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
@@ -198,7 +198,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 <p class="mu">「PDFにする・印刷」を押したら、印刷の画面で「PDFに保存」を選んでください。</p></form>
 <details class="fd" style="margin-top:36px"><summary class="b s">発行者の情報（書類に載る）</summary><form id="isF" style="display:grid;gap:12px;max-width:640px"><p class="mu">ACTION U はまだ株式会社ではないため、「株式会社」は付けず、代表者の名前で出します。登録番号は、税務署でインボイスの登録をしたときだけ入れてください。入れると請求書が「適格請求書」の形になります。</p><label>発行者名<input id="isN" maxlength="60"></label><label>住所<input id="isA" maxlength="120"></label><label>メール<input id="isM" type="email" maxlength="120"></label><label>登録番号（インボイス。登録していなければ空欄）<input id="isR" maxlength="14" placeholder="T1234567890123"></label><label>お振込先（銀行名・支店・種類・口座番号・名義）<textarea id="isB" maxlength="300" autocomplete="off"></textarea></label><label>消費税の初めの設定<select id="isT"><option value="none">別に書かない</option><option value="10">10%を足す</option></select></label><div><button class="b k">保存</button></div></form></details>
 </div></section>
-<section class="v" id="v-setup" hidden><div class="wrap"><div class="sh"><div><h1>設定</h1><p class="en">Setup</p></div></div>
+<section class="v" id="v-setup" hidden><div class="wrap"><div class="sh"><div><h1>設定</h1><p class="en">Setup</p></div></div><div class="thm" role="group" aria-label="画面の色"><b>画面の色</b><button type="button" data-thm="dark">● 黒</button><button type="button" data-thm="light">○ 白</button><button type="button" data-thm="auto">◐ 端末に合わせる</button></div>
 
 <div class="stp"><h2>ログイン中</h2><p><b id="meS">未設定</b>　<span class="mu" id="meE"></span>　<button class="b s" id="lo">ログアウト</button></p></div><div class="stp"><h2>メンバー</h2><p class="mu">メールアドレスでログインした人ごとに、その人の役割の画面が開きます。招待できるのは小西さんだけです。</p><div id="tmQw" hidden><h3 style="margin:8px 0 4px">承認待ち</h3><div id="tmQ"></div></div><div id="tmL"></div><form id="tmF" class="nt" hidden style="grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto"><label>メールアドレス<input id="tmE" type="email" required autocomplete="off"></label><label>誰<select id="tmP"></select></label><label>VAVEL管理の役割<select id="tmR"></select></label><button class="b k">招待メールを送る</button></form><p class="mu" id="tmM" role="status"></p></div><div class="stp" id="imp" hidden><h2>前の仕事スペースから移す</h2><p class="mu">claude.ai の仕事スペースから書き出したファイル（space-import.json）を選ぶと、目標・数字・設定を移します。1回だけ使ってください。</p><label class="b s" style="width:max-content">ファイルを選ぶ<input type="file" id="impF" accept=".json,application/json" hidden></label><p class="mu" id="impM" role="status"></p></div>
 <details class="it"><summary style="grid-template-columns:1fr"><b>つながりを見る</b></summary><div id="cs"></div></details>
@@ -978,6 +978,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.
 {const _a=npRows,_b=stUI,_c=evUI;npRows=function(){_a();try{dashUI()}catch(e){console.warn('dash',e)}};stUI=function(){_b();try{dashUI()}catch(e){}};evUI=function(){_c();try{dashUI()}catch(e){}}}
 setInterval(()=>{if(!document.querySelector('#dash .tclk.on'))try{dashUI()}catch(e){}},60000);
 
+/* 白・黒の切り替え */
+function thmUI(){const t=document.documentElement.dataset.theme||'dark';document.querySelectorAll('[data-thm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.thm===t)));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f6f3':'#0b0c0e'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-thm]');if(!b)return;document.documentElement.dataset.theme=b.dataset.thm;try{localStorage.auTheme=b.dataset.thm}catch(x){}thmUI();say(b.dataset.thm==='light'?'白にしました':b.dataset.thm==='dark'?'黒にしました':'端末の設定に合わせます')});
+thmUI();
+
 bellUI();fold();go();draw();
 boot();
 try{dashUI()}catch(e){}
@@ -1166,7 +1171,6 @@ html body main::-webkit-scrollbar{width:6px}html body main::-webkit-scrollbar-th
 }
 
 /* リデザイン2 */
-:root{color-scheme:dark}
 body{background-color:#0b0c0e}
 #v-today .hero .ph,#v-today #hl{display:none}
 #v-today .hero{border-bottom:0;background:none}
@@ -1191,5 +1195,171 @@ body{background-color:#0b0c0e}
 .dclk .tmw{display:grid!important;grid-auto-flow:column;justify-content:center;gap:12px 8px}.dclk .tclk{grid-row:1;grid-column:1/span 3;justify-self:center}.dclk .tmb{grid-row:2}
 
 @media(max-width:1023px){#aiFab{left:auto!important;right:14px!important;bottom:calc(74px + env(safe-area-inset-bottom))!important;min-height:44px;padding:0 14px!important;opacity:.95}.tmchip{left:12px;right:auto}}
+
+/* 白・黒の切り替え */
+:root{color-scheme:dark}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=auto]{color-scheme:light dark}
+html[data-theme=light] body{background-color:#f6f6f3}
+@media(prefers-color-scheme:light){html[data-theme=auto] body{background-color:#f6f6f3}}
+html[data-theme=light] .dash{--c1:#fff;--c2:#f2f3f5;--c3:#e2e4e8;--t0:#111316;--t1:#4b5159;--t2:#7b818a}
+html[data-theme=light] .dc{box-shadow:0 6px 20px #0000000f}
+html[data-theme=light] .dsr.warn{background:#fff0f0;border-color:#f3b5b5}
+html[data-theme=light] .dd b{color:#111}
+html[data-theme=light] .dd small{background:#d9f3f8;color:#0d5866}
+html[data-theme=light] .tclk .fc{fill:#fff;stroke:#e2e4e8}html[data-theme=light] .tclk .trk{stroke:#eceef1}
+html[data-theme=light] .tclk .tk{stroke:#c4c8ce}html[data-theme=light] .tclk .tk5{stroke:#6b7178}
+html[data-theme=light] .tclk .tn{fill:#111}html[data-theme=light] .tclk .tu{fill:#6b7178}html[data-theme=light] .tclk .hd2{stroke:#111}
+html[data-theme=light] .dclk .tmb.dn{background:#111;color:#fff;border-color:#111}
+html[data-theme=light] #v-today .hero .ul .b{background:#fff;border-color:#e2e4e8;color:#111}
+@media(min-width:1024px){
+ html[data-theme=light] .tabs{background:#fff;border-right-color:#e2e4e8}
+ html[data-theme=light] .tabs a{color:#3a3f46}html[data-theme=light] .tabs a.pc{color:#5d636b}
+ html[data-theme=light] .tabs a:hover{background:#f2f3f5;color:#111}
+ html[data-theme=light] .tabs a[aria-current]{background:#fff0f0;color:#111}
+}
+@media(prefers-color-scheme:light){
+ html[data-theme=auto] .dash{--c1:#fff;--c2:#f2f3f5;--c3:#e2e4e8;--t0:#111316;--t1:#4b5159;--t2:#7b818a}
+ html[data-theme=auto] .dsr.warn{background:#fff0f0;border-color:#f3b5b5}html[data-theme=auto] .dd b{color:#111}
+ html[data-theme=auto] .tclk .fc{fill:#fff;stroke:#e2e4e8}html[data-theme=auto] .tclk .trk{stroke:#eceef1}html[data-theme=auto] .tclk .tn{fill:#111}html[data-theme=auto] .tclk .hd2{stroke:#111}
+}
+@media(min-width:1024px) and (prefers-color-scheme:light){html[data-theme=auto] .tabs{background:#fff;border-right-color:#e2e4e8}html[data-theme=auto] .tabs a{color:#3a3f46}html[data-theme=auto] .tabs a[aria-current]{background:#fff0f0;color:#111}}
+.thm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 22px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.thm b{margin-right:6px}
+.thm button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink);font:700 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.thm button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ===== Apple風：シンプル・見やすい・押しやすい ===== */
+:root{--a-bg:#000;--a-card:#1c1c1e;--a-card2:#2c2c2e;--a-sep:#38383a;--a-t0:#fff;--a-t1:#ebebf5cc;--a-t2:#ebebf599;--a-blue:#0a84ff;--a-red:#ff453a;--a-orange:#ff9f0a;--a-green:#30d158;--a-teal:#64d2ff;--a-gray:#8e8e93;--a-bar:#1c1c1ecc}
+html[data-theme=light]{--a-bg:#f5f5f7;--a-card:#fff;--a-card2:#f2f2f7;--a-sep:#e5e5ea;--a-t0:#1d1d1f;--a-t1:#3c3c43cc;--a-t2:#3c3c4399;--a-blue:#007aff;--a-red:#ff3b30;--a-orange:#ff9500;--a-green:#34c759;--a-teal:#0aa5c9;--a-bar:#ffffffcc}
+@media(prefers-color-scheme:light){html[data-theme=auto]{--a-bg:#f5f5f7;--a-card:#fff;--a-card2:#f2f2f7;--a-sep:#e5e5ea;--a-t0:#1d1d1f;--a-t1:#3c3c43cc;--a-t2:#3c3c4399;--a-blue:#007aff;--a-red:#ff3b30;--a-orange:#ff9500;--a-green:#34c759;--a-teal:#0aa5c9;--a-bar:#ffffffcc}}
+body,body.wall{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif!important;background:var(--a-bg)!important;background-image:none!important;color:var(--a-t0);-webkit-font-smoothing:antialiased;letter-spacing:.01em}
+body.wall::before,body.wall::after{display:none!important}
+h1,h2,h3,.dhd h1,.dc h2{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Hiragino Sans","Noto Sans JP",sans-serif!important;letter-spacing:0}
+/* ヘッダー：すりガラス */
+.hd{background:transparent!important;border-bottom:.5px solid var(--a-sep)!important;isolation:isolate}.hd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--a-bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.lg b{font-weight:800;letter-spacing:-.01em}.lg span{color:var(--a-t2)}
+.bell,.hd .b{border-radius:980px!important;border:0!important;background:var(--a-card2)!important;color:var(--a-t0)!important;font-weight:600!important;min-height:34px;padding:0 14px!important}
+/* ホームのカード */
+.dash{--c1:var(--a-card);--c2:var(--a-card2);--c3:var(--a-sep);--t0:var(--a-t0);--t1:var(--a-t1);--t2:var(--a-t2);--ac:var(--a-red);--cy:var(--a-teal)}
+.dc{border:0!important;border-radius:20px!important;box-shadow:0 1px 2px #0000000a,0 8px 24px #0000000d!important;padding:18px 18px 16px!important}
+html[data-theme=dark] .dc{box-shadow:none!important}
+.dc::before{display:none!important}
+.dc header{margin-bottom:14px}
+.dc .di{display:none}
+.dc h2{font-size:20px!important;font-weight:700!important}
+.dc .dlink{color:var(--a-blue)!important;font-weight:500!important;font-size:15px!important}
+.dc .dsub{color:var(--a-t2)!important;font-weight:500!important;font-size:15px!important}
+.dhd p{color:var(--a-t2);font-weight:600;font-size:13px;text-transform:none}
+.dhd h1{font-size:clamp(28px,3.2vw,34px)!important;font-weight:700!important;margin:2px 0 18px!important}
+.dsr{border:0!important;background:var(--a-card2)!important;border-radius:14px!important;font-weight:600!important;min-height:54px}
+.dsr span{background:none!important;color:var(--a-green)!important;font-size:17px!important}
+.dsr.warn span{color:var(--a-red)!important}
+.dsr.warn{background:color-mix(in srgb,var(--a-red) 10%,var(--a-card))!important}
+.dsr.warn em{color:var(--a-red)!important}
+.dsr i{color:var(--a-gray)!important}
+/* 通知の行：iOSのリスト */
+.dnl li{border-top:.5px solid var(--a-sep)!important;border-radius:0!important;padding:12px 2px!important}
+.dnl li:first-child{border-top:0!important}
+.dnl li:hover{background:none!important;opacity:.75}
+.dnl .tg{width:70px!important;white-space:nowrap;padding:4px 10px!important;border-radius:980px!important;font:600 12px -apple-system,"Hiragino Sans",sans-serif!important;border:0!important}
+.dnl .t-letus .tg{background:color-mix(in srgb,var(--a-orange) 16%,transparent)!important;color:var(--a-orange)!important}
+.dnl .t-mirai .tg{background:color-mix(in srgb,var(--a-blue) 16%,transparent)!important;color:var(--a-blue)!important}
+.dnl .t-dentsu .tg{background:color-mix(in srgb,var(--a-gray) 18%,transparent)!important;color:var(--a-gray)!important}
+.dnl .t-au .tg{background:color-mix(in srgb,var(--a-teal) 16%,transparent)!important;color:var(--a-teal)!important}
+.dnl .t-entry .tg{background:color-mix(in srgb,var(--a-red) 16%,transparent)!important;color:var(--a-red)!important}
+.dt b{font-weight:600!important;font-size:16px!important}.dt small{font-size:13px!important;color:var(--a-t2)!important}
+.dnl .dot{background:var(--a-blue)!important}
+/* 時計 */
+.tclk .fc{fill:transparent!important;stroke:none!important}
+.tclk .tk{stroke:var(--a-sep)!important}.tclk .tk5{stroke:var(--a-gray)!important}
+.tclk .trk{stroke:var(--a-card2)!important;stroke-width:9!important}
+.tclk .rg{stroke:var(--a-teal)!important;stroke-width:9!important}
+.tclk.on .rg{stroke:var(--a-orange)!important}.tclk.over .rg{stroke:var(--a-red)!important}
+.tclk .hd2{stroke:var(--a-t0)!important}
+.tclk .tn{fill:var(--a-t0)!important;font:600 30px -apple-system,"SF Pro Display",sans-serif!important}
+.tclk .tu{fill:var(--a-t2)!important;font:500 9px -apple-system,sans-serif!important}
+.dclk .tmb{border:0!important;border-radius:980px!important;background:var(--a-card2)!important;color:var(--a-t0)!important;font-weight:600!important;min-height:44px}
+.dclk .tmb.go{background:var(--a-blue)!important;color:#fff!important}
+.dclk .tmb.dn{background:var(--a-green)!important;color:#fff!important}
+.dtip{color:var(--a-t2)!important}
+/* 進み具合 */
+.dpl li{border-top:.5px solid var(--a-sep)!important}.dpl li:first-child{border-top:0!important}
+.pn2{font-weight:600!important;font-size:16px!important}.pn2 em{color:var(--a-t2)!important;font-weight:500!important}.pn2 em.hot{color:var(--a-red)!important}
+.pv2{font:500 14px -apple-system,sans-serif!important;color:var(--a-t2)!important}
+.pb{height:6px!important;border-radius:3px!important;background:var(--a-card2)!important}
+.pb i{background:var(--a-blue)!important;border-radius:3px!important}
+/* イベント */
+.del li{border:0!important;background:var(--a-card2)!important;border-radius:14px!important}
+.dd small{background:none!important;color:var(--a-t2)!important;font-weight:500!important;padding:0!important;margin-bottom:2px!important}
+.dd b{font:600 24px -apple-system,"SF Pro Display",sans-serif!important;color:var(--a-t0)!important}
+.dd span{color:var(--a-t2)!important}
+.dd.hot small,.dd.hot b{color:var(--a-red)!important;background:none!important}
+.dmore{color:var(--a-t2)!important;font-weight:600!important;text-transform:none}
+/* 上の「CEO小西・更新」 */
+#v-today .hero .ul .b{border:0!important;border-radius:980px!important;background:var(--a-card)!important;color:var(--a-t0)!important;font-weight:600!important;box-shadow:0 1px 2px #0000000f}
+#v-today #note{color:var(--a-t2)!important}
+/* 下に並ぶ閉じたもの（帯） */
+.rb{border:0!important;border-radius:16px!important;background:var(--a-card)!important;box-shadow:0 1px 2px #0000000a;overflow:hidden;margin-bottom:10px!important}
+.rb.dk,.rb.dk .rw{background:var(--a-card)!important;color:var(--a-t0)!important}
+.rb .rw b{font-weight:600!important;font-family:-apple-system,"Hiragino Sans",sans-serif!important;font-size:18px!important}
+.rb .rs{color:var(--a-t2)!important}
+/* サイドバー：macOS風 */
+@media(min-width:1024px){
+ .tabs{background:var(--a-bar)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-right:.5px solid var(--a-sep)!important}
+ .tabs .ng{color:var(--a-t2)!important;font:600 11px -apple-system,sans-serif!important;letter-spacing:.02em!important}
+ .tabs a,.tabs a.pc{color:var(--a-t0)!important;font-weight:500!important;font-size:15px!important;border-radius:8px!important;padding:8px 10px!important}
+ .tabs a svg{color:var(--a-blue)}
+ .tabs a:hover{background:color-mix(in srgb,var(--a-t0) 6%,transparent)!important}
+ .tabs a[aria-current]{background:color-mix(in srgb,var(--a-blue) 16%,transparent)!important;box-shadow:none!important;color:var(--a-t0)!important;font-weight:600!important}
+}
+/* スマホ下タブ：iOSのタブバー */
+@media(max-width:1023px){
+ .tabs{background:var(--a-bar)!important;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--a-sep)!important}
+ .tabs a{color:var(--a-gray)!important;font-weight:500!important;font-size:10.5px!important;border:0!important}
+ .tabs a[aria-current]{color:var(--a-blue)!important}
+ .tabs a[aria-current]::before,.tabs a[aria-current]::after{display:none!important}
+}
+/* AIボタン・時計チップ */
+#aiFab{border:0!important;background:var(--a-blue)!important;color:#fff!important;border-radius:980px!important;box-shadow:0 4px 14px #007aff40!important;font-weight:600!important}
+.tmchip{background:var(--a-card)!important;color:var(--a-orange)!important;box-shadow:0 4px 14px #0003!important;font-weight:600!important}
+/* 通知シート（ポップ）をiOSのシート風に */
+#npop{border:0!important;border-radius:22px!important;background:var(--a-card)!important;color:var(--a-t0)!important;box-shadow:0 20px 60px #0005!important}
+#npop::backdrop{background:#0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#npop .npi{background:var(--a-card2)!important;border:0!important;border-left:0!important;border-radius:14px!important;color:var(--a-t0)!important}
+#npop .npi b{color:var(--a-t0)!important}
+#npop .su,#npop .tm{color:var(--a-t2)!important}
+#npop .nxa{color:var(--a-blue)!important}
+#npop .npok{background:var(--a-blue)!important;color:#fff!important;border:0!important;border-radius:14px!important;font-weight:600!important}
+#npop .npx{border:0!important;border-radius:50%!important;background:var(--a-card2)!important;color:var(--a-t1)!important}
+/* 設定の色の切り替え：セグメント */
+.thm{border:0!important;background:var(--a-card)!important;border-radius:16px!important}
+.thm button{border:0!important;background:var(--a-card2)!important;color:var(--a-t0)!important;font-weight:600!important;border-radius:10px!important}
+.thm button[aria-pressed=true]{background:var(--a-blue)!important;color:#fff!important}
+/* 見出しの赤い棒などの飾りを外す */
+.sh::before,.hero::before,.hero::after{display:none!important}
+
+/* Apple風：全画面に広げる */
+#npop h2,#npop .nph,#npop header{border:0!important;box-shadow:none!important}
+#npop h2::before,#npop header::before,#npop .nph::before{display:none!important}
+#npop [class*=npt],#npop h2{border-left:0!important;padding-left:0!important}
+#npC{background:var(--a-red)!important;color:#fff!important;transform:none!important;border:0!important;border-radius:980px!important;min-width:28px;text-align:center;font-style:normal!important;clip-path:none!important}
+#npop .tg{white-space:nowrap!important;width:auto!important;line-height:1.4!important;border-radius:980px!important;font-weight:600!important;padding:3px 10px!important}
+#npop .t-entry .tg,#npop .nst .tg{background:color-mix(in srgb,var(--a-red) 16%,transparent)!important;color:var(--a-red)!important}
+#npop .t-letus .tg{background:color-mix(in srgb,var(--a-orange) 16%,transparent)!important;color:var(--a-orange)!important}
+#npop .t-mirai .tg{background:color-mix(in srgb,var(--a-blue) 16%,transparent)!important;color:var(--a-blue)!important}
+#npop .t-dentsu .tg{background:color-mix(in srgb,var(--a-gray) 18%,transparent)!important;color:var(--a-gray)!important}
+#npop .t-au .tg{background:color-mix(in srgb,var(--a-teal) 16%,transparent)!important;color:var(--a-teal)!important;border:0!important}
+#npop .tmb{border:0!important;border-radius:980px!important;background:var(--a-card)!important;color:var(--a-t0)!important;font-weight:600!important;min-height:40px}
+#npop .tmb.go{background:var(--a-blue)!important;color:#fff!important}
+#npop .tmb.dn{background:var(--a-green)!important;color:#fff!important}
+#npop .nw .tm::before,#npop .new{background:var(--a-red)!important;border-radius:980px!important}
+.sh{border-bottom:0!important}
+.sh h1{font-size:clamp(28px,3vw,34px)!important;font-weight:700!important}
+.sh .en{display:none!important}
+.v .b:not(.tmb){border-radius:980px!important;border:0!important;background:var(--a-card2)!important;color:var(--a-t0)!important;font-weight:600!important}
+.v .b.k,.v .b[aria-pressed=true]{background:var(--a-blue)!important;color:#fff!important}
+.v input:not([type=checkbox]):not([type=radio]),.v select,.v textarea{border-radius:10px!important;border:0!important;background:var(--a-card2)!important;color:var(--a-t0)!important}
+.v hr,.v .ln{border-color:var(--a-sep)!important}
 </style>
 </body></html>
