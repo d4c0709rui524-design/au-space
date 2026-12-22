@@ -60,6 +60,18 @@ html body #v-today .rw{min-height:0;padding-top:1.4vh;padding-bottom:1.4vh}
 html body #v-today .rb{margin-bottom:1vh}
 @media(max-width:760px){html body #v-today .hero .ph{height:14vh}html body #v-today .hero .in{padding:15vh 0 1.6vh}#sR,#sG,#sA,#sH{display:none!important}html body #v-today .rw b{font-size:19px}}
 @media(max-width:760px){#v-plan>*{display:none!important}#v-plan::before{content:'計画（長期計画・短期計画・会社にする計画）はパソコンだけの機能です。パソコンで開いてください。';display:block;padding:48px 20px;font-weight:700;line-height:1.7}#v-inv>*{display:none!important}#v-inv::before{content:'書類づくり（見積書・請求書・納品書・領収書）はパソコンだけの機能です。パソコンで開いてください。';display:block;padding:48px 20px;font-weight:700;line-height:1.7}}.mnt .wk,.mnt svg{display:none!important}
+
+.tclk{width:132px;height:132px;flex:0 0 auto;display:block}
+.tclk .fc{fill:#111;stroke:#2a2a2a;stroke-width:1.5}
+.tclk .tk{stroke:#555;stroke-width:1}.tclk .tk5{stroke:#bbb;stroke-width:2}
+.tclk .trk{fill:none;stroke:#262626;stroke-width:7}
+.tclk .rg{fill:none;stroke:#3ad0e6;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.tclk.on .rg{stroke:#e60012}.tclk.over .rg{stroke:#ffd600}
+.tclk .hd2{stroke:#f6f6f3;stroke-width:2.5;stroke-linecap:round;transition:transform .9s linear}
+.tclk .pv{fill:#e60012}
+.tclk .tn{fill:#fff;font:800 26px Archivo,sans-serif;text-anchor:middle}
+.tclk .tu{fill:#aaa;font:700 9px sans-serif;text-anchor:middle}
+.tmw{gap:14px}
 </style></head><body>
 <style>
 .hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
@@ -71,7 +83,7 @@ html body #v-today .rb{margin-bottom:1vh}
 @media(max-width:760px){.tabs .pc{display:none}.mb{display:block;margin-left:auto;padding:10px 4px}#rf{margin-left:0}.hd .wrap{height:56px;gap:12px}.tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;height:60px;background:var(--bg);border-top:1px solid var(--line);gap:0}.tabs a{flex:1;padding:0 2px;justify-content:center;font-size:13px;border-bottom:0;border-top:3px solid transparent;position:relative}.tabs i{position:absolute;top:3px;right:4%}.tabs a{font-size:12px;letter-spacing:-.02em}.tabs .ln{display:none}.tabs{padding-bottom:env(safe-area-inset-bottom);height:calc(60px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.bell{padding:0 8px;min-height:32px}}.tabs .sh2{display:none}@media(max-width:760px){.tabs .sh2{display:inline}}
 </style>
 <header class="hd"><div class="wrap"><span id="tmChip" class="tmchip" hidden></span><a class="lg" href="#today" aria-label="ACTION U 仕事スペース（押すと通知の一覧）" title="通知の一覧を開く"><b>ACTION U</b><span>仕事スペース</span></a>
-<nav class="tabs" aria-label="画面"><a href="#today">今日</a><a href="#inbox"><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><a href="#sites" class="pc">数字</a><a href="#tasks">タスク</a><a href="#cal">予定</a><a href="#plan" class="pc">計画</a><a href="#inv" class="pc">書類</a><a href="#setup" class="pc">設定</a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
+<nav class="tabs" aria-label="画面"><span class="ng">よく使う</span><a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>予定</span></a><a href="#tasks"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>タスク</span></a><a href="#inbox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><span class="ng pc">ときどき</span><a href="#sites" class="pc"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数字</span></a><a href="#plan" class="pc"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span>計画</span></a><a href="#inv" class="pc"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span>書類</span></a><a href="#setup" class="pc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>設定</span></a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
 </div></header>
 <main>
 
@@ -110,6 +122,8 @@ h1,h2{font-weight:900;letter-spacing:-.01em;word-break:auto-phrase}
 .pr{grid-template-columns:44px minmax(0,1fr);gap:8px 12px}.pr .lv{grid-column:1/-1}.pr .ac{grid-column:1/-1;justify-content:flex-start}.pr.f{padding:20px 16px}.sh{padding-top:34px}}
 </style>
 <section class="v" id="v-today"><div class="hero"><div class="ph"></div><div class="wrap"><div class="in"><h1 id="hl">読み込んでいます</h1><div class="ul"><details id="rdd"><summary class="b s" id="rd"></summary><div class="rl" id="rl" role="group" aria-label="役割で見る"></div></details><button class="b s" id="rf">更新</button></div><div id="note" class="mu" role="status"></div></div></div></div>
+<div id="dash" class="wrap dash"></div>
+<p class="wrap dmore">そのほか（ふだんは閉じておくもの）</p>
 <div id="secs" class="wrap"><div class="rb dk" id="prio"><button class="rw" data-op="plw" aria-expanded="false" aria-controls="plw"><b>やること</b><span class="rs" id="rs-prio"></span><i aria-hidden="true"></i></button><div class="pn" id="plw" hidden><div id="pl"></div><div class="ac" style="margin-top:16px"><button class="b" id="more" hidden></button><button class="b s" id="unz" hidden></button><button class="b s" id="mine" aria-pressed="false">全員の分も見る</button></div></div></div><div class="rb " id="sSt" hidden><button class="rw" data-op="stl" aria-expanded="false" aria-controls="stl"><b>勉強</b><span class="rs" id="rs-sSt"></span><i aria-hidden="true"></i></button><div class="pn" id="stl" hidden></div></div><div class="rb " id="sNf"><button class="rw" data-op="nfl" aria-expanded="false" aria-controls="nfl"><b>通知</b><span class="rs" id="rs-sNf"></span><i aria-hidden="true"></i></button><div class="pn" id="nfl" hidden><p class="mu">読み込んでいます…</p></div></div><div class="rb " id="sEv"><button class="rw" data-op="evl" aria-expanded="false" aria-controls="evl"><b>イベント・コンテスト</b><span class="rs" id="rs-sEv"></span><i aria-hidden="true"></i></button><div class="pn" id="evl" hidden><p class="mu">まだ提案はありません。</p></div></div><div class="rb " id="sG"><button class="rw" data-op="gw" aria-expanded="false" aria-controls="gw"><b>計画と目標</b><span class="rs" id="rs-sG"></span><i aria-hidden="true"></i></button><div class="pn" id="gw" hidden><div class="gs" id="gl"></div><div class="ac" style="margin-top:16px"><button class="b" id="gm" data-gm></button></div></div></div><div class="rb " id="sA"><button class="rw" data-op="lapps" aria-expanded="false" aria-controls="lapps"><b>アプリ</b><span class="rs" id="rs-sA"></span><i aria-hidden="true"></i></button><div class="pn" id="lapps" hidden></div></div><div class="rb " id="sH"><button class="rw" data-op="lanes" aria-expanded="false" aria-controls="lanes"><b>ホームページ</b><span class="rs" id="rs-sH"></span><i aria-hidden="true"></i></button><div class="pn" id="lanes" hidden></div></div><div class="rb " id="sR"><button class="rw" data-op="rmap" aria-expanded="false" aria-controls="rmap"><b>役割と責任</b><span class="rs" id="rs-sR"></span><i aria-hidden="true"></i></button><div class="pn" id="rmap" hidden><div class="rm" id="rmT"></div><div class="rm4" id="rmL"></div><p class="mu" style="margin-top:12px">担当するサイト・アプリは仮決めです。</p></div></div></div></section>
 
 
@@ -853,10 +867,15 @@ const mmss=ms=>{const t=Math.max(0,Math.floor(ms/1e3));return String(Math.floor(
 function tmStart(k,label,goal){STM={k,label,goal:goal||0,t0:Date.now(),acc:(STM&&STM.k===k?STM.acc:0)};try{localStorage.auTimer=JSON.stringify(STM)}catch(e){}tmTick();npRows();try{stUI()}catch(e){}}
 function tmPause(){if(!STM||!STM.t0)return;STM.acc+=Date.now()-STM.t0;STM.t0=0;try{localStorage.auTimer=JSON.stringify(STM)}catch(e){}npRows();try{stUI()}catch(e){}}
 function tmDone(k){let ms=0;if(STM&&STM.k===k){ms=STM.acc+(STM.t0?Date.now()-STM.t0:0);STM=null;try{localStorage.removeItem('auTimer')}catch(e){}}try{const L=JSON.parse(localStorage.auStudy||'[]');L.push({k,ms,at:Date.now()});localStorage.auStudy=JSON.stringify(L.slice(-300))}catch(e){}say(ms?`お疲れさま。${Math.round(ms/6e4)}分 勉強しました`:'終わりにしました');if(k.startsWith('sub_')){stAdd(k.split('_')[1],ms);npRows();stUI()}else nGone(k)}
-function tmTick(){clearInterval(window.__tmI);window.__tmI=setInterval(()=>{if(!STM){clearInterval(window.__tmI);return}const ms=STM.acc+(STM.t0?Date.now()-STM.t0:0);document.querySelectorAll('[data-tmv="'+STM.k+'"]').forEach(e=>e.textContent=mmss(ms));const c=$('tmChip');if(c){c.hidden=false;c.textContent='⏱ '+mmss(ms)+' '+STM.label}if(STM.goal&&ms>=STM.goal*6e4&&!STM.rang){STM.rang=1;try{localStorage.auTimer=JSON.stringify(STM)}catch(e){}say(`${STM.goal}分たちました。「終わった」で通知を消せます`)}},1000)}
+function tmTick(){clearInterval(window.__tmI);window.__tmI=setInterval(()=>{if(!STM){clearInterval(window.__tmI);return}const ms=STM.acc+(STM.t0?Date.now()-STM.t0:0);document.querySelectorAll('[data-tmv="'+STM.k+'"]').forEach(e=>e.textContent=mmss(ms));tmClockUpd(STM.k,ms);const c=$('tmChip');if(c){c.hidden=false;c.textContent='⏱ '+mmss(ms)+' '+STM.label}if(STM.goal&&ms>=STM.goal*6e4&&!STM.rang){STM.rang=1;try{localStorage.auTimer=JSON.stringify(STM)}catch(e){}say(`${STM.goal}分たちました。「終わった」で通知を消せます`)}},1000)}
 if(STM)tmTick();
+/* ===== 時計の形のタイマー ===== */
+function tmGeo(ms,goal){const G=(goal||60)*6e4,left=Math.max(0,G-ms),f=left/G,C=2*Math.PI*44;return{f,C,left,over:ms>G,min:Math.ceil(left/6e4)}}
+function tmClock(k,ms,goal,run){const g=tmGeo(ms,goal);let ticks='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180,L=i%5?3:7,r1=52,r2=r1-L;ticks+=`<line x1="${60+r1*Math.sin(a)}" y1="${60-r1*Math.cos(a)}" x2="${60+r2*Math.sin(a)}" y2="${60-r2*Math.cos(a)}" class="${i%5?'tk':'tk5'}"/>`}
+ const ang=360*(1-g.f);return `<svg class="tclk${run?' on':''}${g.over?' over':''}" data-tmr="${k}" data-tmgo="${goal||60}" viewBox="0 0 120 120" role="img" aria-label="残り${g.min}分"><circle cx="60" cy="60" r="56" class="fc"/>${ticks}<circle cx="60" cy="60" r="44" class="trk"/><circle cx="60" cy="60" r="44" class="rg" stroke-dasharray="${g.C}" stroke-dashoffset="${g.C*(1-g.f)}" transform="rotate(-90 60 60)"/><line x1="60" y1="8" x2="60" y2="24" class="hd2" transform="rotate(${ang} 60 60)"/><text x="60" y="66" class="tn">${g.over?'+'+Math.floor((ms-(goal||60)*6e4)/6e4):g.min}</text><text x="60" y="80" class="tu">${g.over?'分オーバー':'分のこり'}</text></svg>`}
+function tmClockUpd(k,ms){document.querySelectorAll('[data-tmr="'+k+'"]').forEach(sv=>{const goal=+sv.dataset.tmgo,g=tmGeo(ms,goal),rg=sv.querySelector('.rg'),h=sv.querySelector('.hd2'),T=sv.querySelectorAll('text');rg.setAttribute('stroke-dashoffset',g.C*(1-g.f));h.setAttribute('transform',`rotate(${360*(1-g.f)} 60 60)`);sv.classList.toggle('over',g.over);T[0].textContent=g.over?'+'+Math.floor((ms-goal*6e4)/6e4):g.min;T[1].textContent=g.over?'分オーバー':'分のこり';sv.setAttribute('aria-label','残り'+g.min+'分')})}
 function tmUI(k,label,goal){const run=STM&&STM.k===k&&STM.t0,has=STM&&STM.k===k,ms=has?STM.acc+(STM.t0?Date.now()-STM.t0:0):0;
- return `<span class="tmw"><span class="tmv${run?' on':''}" data-tmv="${k}">${has?mmss(ms):(goal?goal+'分':'')}</span>${run?`<button class="tmb" data-tmp="${k}">一時停止</button>`:`<button class="tmb go" data-tms="${k}" data-tml="${esc(label)}" data-tmg="${goal||0}">${has?'再開':'▶ 勉強を始める'}</button>`}${has?`<button class="tmb dn" data-tmd="${k}">終わった</button>`:''}</span>`}
+ return `<span class="tmw">${tmClock(k,ms,goal,run)}<span class="tmv${run?' on':''}" data-tmv="${k}" hidden>${has?mmss(ms):(goal?goal+'分':'')}</span>${run?`<button class="tmb" data-tmp="${k}">一時停止</button>`:`<button class="tmb go" data-tms="${k}" data-tml="${esc(label)}" data-tmg="${goal||0}">${has?'再開':'▶ 勉強を始める'}</button>`}${has?`<button class="tmb dn" data-tmd="${k}">終わった</button>`:''}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tms],[data-tmp],[data-tmd],[data-ngo]');if(!b)return;e.stopPropagation();e.preventDefault();
  if(b.dataset.tms)tmStart(b.dataset.tms,b.dataset.tml,+b.dataset.tmg);else if(b.dataset.tmp)tmPause();else if(b.dataset.tmd)tmDone(b.dataset.tmd);else if(b.dataset.ngo)nGone(b.dataset.ngo)},true);
 
@@ -932,11 +951,36 @@ function pvUI(){const M=PV.mail,L=PV.letus;try{const n=PV.ent?.L?.[0]?.n;if(n!=n
  if($('mcL')){$('mcL').hidden=!L||L.none;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
- pvBoot();sub('tcal',o=>TC=o);sub('evp',o=>{EVP=o;evUI()});sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
+ pvBoot();sub('tcal',o=>TC=o);sub('evp',o=>{EVP=o;evUI()});window.auTestEV=o=>{EVP=o;evUI()};sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
 /* ===== ここまで ===== */
+
+
+/* ===== ホーム（よく使うものを先に） ===== */
+function dashUI(){const D=$('dash');if(!D)return;const mine=isMine(),now=new Date(),wd='日月火水木金土'[now.getDay()];
+ const M=PV.mail,L=PV.letus,A=(M&&!M.none?mAct(M.L||[]):[]).filter(x=>!isGone(nKey(x))),B=(L&&!L.none?L.L:[]).filter(x=>!isGone(nKey(x))&&x.at>Date.now()-6*36e5);
+ const N=mine?[...A.map(x=>({k:nKey(x),c:mtc(x),tg:/TOEIC|IIBC/i.test((x.s||'')+(x.f||''))?'TOEIC':(x.t||'メール').replace('問い合わせ','問合せ'),t:x.s,s:x.nx?'次：'+x.nx:(x.f||''),at:x.at})),...B.map(x=>({k:nKey(x),c:'t-letus',tg:'LETUS',t:x.s,s:(()=>{const n=Math.ceil((x.at-Date.now())/864e5);return n<=0?'今日まで':'あと'+n+'日'})(),at:x.at}))]:[];
+ const hl=($('hl')?.textContent||'').trim(),urg=N.filter(x=>x.c==='t-letus'&&/今日|あと1日/.test(x.s)).length;
+ const card=(id,icon,title,right,body)=>`<section class="dc" id="${id}"><header><span class="di" aria-hidden="true">${icon}</span><h2>${title}</h2>${right||''}</header>${body}</section>`;
+ const sum=card('dSum','◎','今日の要約','',`<button class="dsr ok" data-dgo="plw"><span>✓</span><b>${esc(hl||'読み込んでいます')}</b><i>›</i></button>${mine?`<button class="dsr ${N.length?'warn':''}" data-dnp><span>!</span><b>返信・対応が要るもの</b><em>${N.length}件</em><i>›</i></button>`:''}${urg?`<button class="dsr warn" data-dnp><span>⏰</span><b>今日・明日が締切</b><em>${urg}件</em><i>›</i></button>`:''}`);
+ const nf=mine?card('dNf','●','通知',`<button class="dlink" data-dnp>すべて見る（${N.length}）</button>`,N.length?`<ul class="dnl">${N.slice(0,5).map(x=>`<li class="${x.c}" data-dnk="${esc(x.k)}" role="button" tabindex="0"><span class="tg">${esc(x.tg)}</span><span class="dt"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span>${Date.now()-x.at<6*36e5?'<i class="dot"></i>':''}</li>`).join('')}</ul>`:'<p class="d0">いま対応が要る通知はありません</p>'):'';
+ let st='',pr='';if(mine){const d=SM[stDay()]||{};const cur=STM&&STM.k&&String(STM.k).startsWith('sub_')?SUBJ.find(j=>STM.k.startsWith('sub_'+j.k+'_')):null,nx=stNext(),sj=cur||(nx&&nx.sj);
+  if(sj){const k='sub_'+sj.k+'_'+stDay(),left=Math.max(1,sj.g-(d[sj.k]||0));st=card('dSt','◷','勉強タイマー',`<span class="dsub">${esc(sj.n)}</span>`,`<div class="dclk">${tmUI(k,sj.n,cur?STM.goal:left)}</div><p class="dtip">${esc(sj.tip)}</p>`)}
+  else st=card('dSt','◷','勉強タイマー','','<p class="d0">今日の目標はぜんぶ終わりました</p>');
+  pr=card('dPr','▤','今日の勉強',`<button class="dlink" data-dgo="stl">管理</button>`,`<ul class="dpl">${SUBJ.map(j=>{const m=d[j.k]||0,p=Math.min(100,Math.round(m/j.g*100)),ts=stTest(j);return`<li><span class="pn2">${esc(j.n)}${ts?`<em class="${ts.n<=7?'hot':''}">テストまで${ts.n}日</em>`:''}</span><span class="pv2">${m} / ${j.g}分</span><span class="pb"><i style="width:${p}%"></i></span></li>`}).join('')}</ul>`)}
+ const me=who||'小西',keys=[...(me==='林'?['kansai']:me==='小西'?['tokyo']:['tokyo','kansai']),'contest'];let E=[];keys.forEach(k=>{let l=[];try{l=JSON.parse((EVP[k]&&EVP[k].text)||'[]')}catch(e){}l.forEach(x=>{const a=dLeft(x.dl),b=dLeft(x.when);if((a==null||a<0)&&(b==null||b<0))return;const useA=a!=null&&a>=0;E.push({x,n:useA?a:b,lab:useA?'締切まで':'開催まで'})})});E.sort((p,q)=>p.n-q.n);
+ const ev=card('dEv','▦','イベント・締切',`<button class="dlink" data-dgo="evl">すべて見る</button>`,E.length?`<ul class="del">${E.slice(0,4).map(e=>`<li data-dgo="evl" role="button" tabindex="0"><span class="dt"><b>${esc(e.x.t||'')}</b><small>${esc([e.x.when,e.x.where].filter(Boolean).join('・'))}</small></span><span class="dd${e.n<=7?' hot':''}"><small>${e.lab}</small><span>あと<b>${e.n}</b>日</span></span></li>`).join('')}</ul>`:'<p class="d0">これからのイベントはまだありません</p>');
+ D.innerHTML=`<div class="dhd"><p>${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h1>おつかれさまです、${esc(me==='小西'?'CEO':me+'さん')}</h1></div><div class="dg${mine?'':' mem'}">${sum}${st}${pr}${nf}${ev}</div>`}
+document.addEventListener('click',e=>{const a=e.target.closest('#dash [data-dnp],#dash [data-dnk],#dash [data-dgo]');if(!a||e.target.closest('.tmw button'))return;
+ if(a.dataset.dgo){const p=$(a.dataset.dgo);if(!p)return;const bt=document.querySelector(`[aria-controls="${a.dataset.dgo}"]`);if(p.hidden&&bt)bt.click();(bt||p).scrollIntoView({behavior:'smooth',block:'start'});return}
+ npRows();const d=$('npop');try{if(!d.open)d.showModal()}catch(x){d.setAttribute('open','')}npDone=1;
+ if(a.dataset.dnk){const r=document.querySelector(`#npL [data-nk="${CSS.escape(a.dataset.dnk)}"]`);if(r&&r.classList.contains('npm'))npTog(r)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#dash [role=button]'))e.target.click()});
+{const _a=npRows,_b=stUI,_c=evUI;npRows=function(){_a();try{dashUI()}catch(e){console.warn('dash',e)}};stUI=function(){_b();try{dashUI()}catch(e){}};evUI=function(){_c();try{dashUI()}catch(e){}}}
+setInterval(()=>{if(!document.querySelector('#dash .tclk.on'))try{dashUI()}catch(e){}},60000);
 
 bellUI();fold();go();draw();
 boot();
+try{dashUI()}catch(e){}
 }
 </script>
 <style>
@@ -1043,5 +1087,109 @@ html body main::-webkit-scrollbar{width:6px}html body main::-webkit-scrollbar-th
 .npact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.npact .npg{margin-top:0}.npai{background:none;color:#28cbef;border:1.5px solid #28cbef;border-radius:6px;font-weight:800}
 .stai{border:1px solid currentColor;background:none;border-radius:10px;font-size:11px;padding:1px 8px;cursor:pointer;color:#1e6bff;margin-left:6px}
 .dlw{display:flex;gap:6px;flex-wrap:wrap;margin:3px 0}.dlb{font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:10px;background:var(--soft);color:var(--ink)}.dlb.hot{background:#e60012;color:#fff}.dlb.past{opacity:.5}.npdt span b{color:#ffd600;margin-left:4px}
+
+/* ===== 2026-12 リデザイン：ホーム ===== */
+.dash{--c0:#0e0f11;--c1:#16181b;--c2:#1f2226;--c3:#2b2f34;--t0:#f4f5f6;--t1:#b9bec5;--t2:#7d838b;--ac:#ff2d2d;--cy:#3ad0e6;padding-top:18px;padding-bottom:6px}
+.dhd p{margin:0;color:var(--mute);font:700 14px "Noto Sans JP",sans-serif;letter-spacing:.04em}
+.dhd h1{margin:2px 0 14px;font:900 clamp(22px,2.6vw,30px)/1.25 "Noto Sans JP",sans-serif;letter-spacing:.01em}
+.dg{display:grid;gap:14px;grid-template-columns:1fr}
+.dc{background:var(--c1);color:var(--t0);border:1px solid var(--c3);border-radius:16px;padding:16px 16px 14px;min-width:0;position:relative;overflow:hidden;box-shadow:0 10px 30px #0004}
+.dc::before{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background:linear-gradient(135deg,transparent 48%,var(--ac) 49%,var(--ac) 51%,transparent 52%);opacity:.55;pointer-events:none}
+.dc header{display:flex;align-items:center;gap:8px;margin-bottom:12px;position:relative}
+.dc h2{margin:0;font:800 17px "Noto Sans JP",sans-serif;color:var(--t0)}
+.dc .di{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--c2);color:var(--cy);font-size:15px}
+.dc .dlink,.dc .dsub{margin-left:auto;background:none;border:0;color:var(--t1);font:700 13px sans-serif;cursor:pointer;padding:8px 4px;min-height:36px}
+.dc .dlink:hover{color:#fff}.dc .dsub{cursor:default;color:var(--cy)}
+.d0{color:var(--t2);margin:6px 0;font-size:14px}
+.dsr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--c2);border:1px solid var(--c3);color:var(--t0);border-radius:12px;padding:12px 14px;margin-bottom:8px;font:700 15px "Noto Sans JP",sans-serif;cursor:pointer;min-height:52px}
+.dsr:last-child{margin-bottom:0}
+.dsr span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#2dd4a01f;color:#38e0a8;flex:none}
+.dsr b{flex:1;font-weight:700;min-width:0}
+.dsr em{font-style:normal;font:900 17px Archivo,sans-serif;color:var(--t0)}
+.dsr i{font-style:normal;color:var(--t2);font-size:20px}
+.dsr.warn{background:#3a1416;border-color:#7a2226}.dsr.warn span{background:#ff2d2d26;color:#ff6b6b}.dsr.warn em{color:#ff6b6b}
+.dsr:hover{filter:brightness(1.15)}
+.dnl,.dpl,.del{list-style:none;margin:0;padding:0}
+.dnl li{display:flex;align-items:center;gap:12px;padding:11px 4px;border-top:1px solid var(--c3);cursor:pointer;min-height:56px;border-radius:8px}
+.dnl li:first-child{border-top:0}.dnl li:hover{background:var(--c2)}
+.dnl .tg{flex:none;width:64px;text-align:center;font:800 12px "Noto Sans JP",sans-serif;padding:5px 0;border-radius:6px;background:#3a3f46;color:#fff}
+.dnl .t-letus .tg{background:#ff7a1a}.dnl .t-mirai .tg{background:#1f6fff}.dnl .t-dentsu .tg{background:#6b7178}.dnl .t-au .tg{background:#000;border:1px solid var(--cy);color:var(--cy)}.dnl .t-entry .tg{background:#e60012}
+.dt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dt b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t0)}
+.dt small{font-size:12.5px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dnl .dot{width:8px;height:8px;border-radius:50%;background:var(--ac);flex:none}
+.dclk .tmw{flex-direction:column;gap:12px;margin:0;align-items:center}
+.dclk .tclk{width:min(200px,56vw);height:auto;aspect-ratio:1}
+.dclk .tmw>span:not(.tmv){display:flex;gap:8px}
+.dclk .tmb{min-height:44px;padding:0 18px;border-radius:22px;font-size:15px;border:1px solid var(--c3);background:var(--c2);color:var(--t0)}
+.dclk .tmb.go{background:var(--ac);border-color:var(--ac);color:#fff}
+.dclk .tmb.dn{background:#fff;color:#000;border-color:#fff}
+.dtip{margin:10px 0 0;text-align:center;color:var(--t1);font-size:13px}
+.dpl li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--c3)}
+.dpl li:first-child{border-top:0;padding-top:2px}
+.pn2{font-weight:700;font-size:15px}.pn2 em{font-style:normal;margin-left:8px;font-size:11.5px;color:var(--t2);font-weight:700}.pn2 em.hot{color:#ff6b6b}
+.pv2{font:700 13px Archivo,sans-serif;color:var(--t1)}
+.pb{grid-column:1/-1;height:8px;border-radius:4px;background:var(--c3);overflow:hidden}
+.pb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--cy),#7ee8f5)}
+.del li{display:flex;align-items:center;gap:12px;padding:12px;margin-top:8px;background:var(--c2);border:1px solid var(--c3);border-radius:12px;cursor:pointer;min-height:58px}
+.del li:first-child{margin-top:0}.del li:hover{filter:brightness(1.15)}
+.dd{flex:none;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:1.1;min-width:64px}
+.dd small{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:4px;background:#2b4b55;color:#bff3fb;margin-bottom:4px}
+.dd span{font:700 12px sans-serif;color:var(--t1)}.dd b{font:900 22px Archivo,sans-serif;color:#fff;margin:0 1px}
+.dd.hot small{background:#e60012;color:#fff}.dd.hot b{color:#ff6b6b}
+.dmore{margin:18px auto 6px;color:var(--mute);font:700 13px sans-serif;letter-spacing:.05em}
+@media(min-width:700px){.dg{grid-template-columns:1fr 1fr}#dSum,#dNf{grid-column:auto}}
+@media(min-width:1100px){
+ .dg{grid-template-columns:1.15fr .9fr 1fr;grid-template-areas:"sum st pr" "nf st pr" "nf ev ev"}
+ #dSum{grid-area:sum}#dSt{grid-area:st}#dPr{grid-area:pr}#dNf{grid-area:nf}#dEv{grid-area:ev}
+ .dg.mem{grid-template-columns:1fr 1fr;grid-template-areas:"sum ev"}
+}
+/* ナビ：よく使う順、アイコン付き */
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs .ng{display:none}
+.tabs a{display:flex;align-items:center;gap:8px}
+@media(max-width:1023px){
+ .tabs a{flex-direction:column;gap:2px;justify-content:center;font-size:11px;font-weight:700;flex:1;min-height:56px;position:relative}
+ .tabs a[aria-current],.tabs a.on{color:var(--r)}
+}
+@media(min-width:1024px){
+ body{padding-left:220px}
+ .hd{margin-left:-220px;padding-left:0}
+ .tabs{position:fixed;left:0;top:64px;bottom:0;width:220px;flex-direction:column;gap:2px;padding:14px 12px;height:auto;background:#0e0f11;border-right:1px solid #2b2f34;z-index:7;overflow:auto}
+ .tabs .ng{display:block;color:#7d838b;font:800 11px sans-serif;letter-spacing:.12em;margin:10px 10px 4px}
+ .tabs .ng:first-child{margin-top:0}
+ .tabs a{color:#c9cdd2;padding:11px 12px;border-radius:10px;font-weight:700;font-size:15px;height:auto;border:0}
+ .tabs a:hover{background:#1f2226;color:#fff}
+ .tabs a[aria-current],.tabs a.on{background:#3a1416;color:#fff;box-shadow:inset 3px 0 0 #ff2d2d}
+ .tabs a .sh2{display:none}.tabs a .ln{display:inline}
+ .tabs a.pc{font-size:14px;color:#9aa0a7}
+}
+
+/* リデザイン2 */
+:root{color-scheme:dark}
+body{background-color:#0b0c0e}
+#v-today .hero .ph,#v-today #hl{display:none}
+#v-today .hero{border-bottom:0;background:none}
+#v-today .hero .wrap{height:auto;padding-top:10px;padding-bottom:0}
+#v-today .hero .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:0;min-height:0}
+#v-today .hero .ul{margin:0}
+#v-today #note{font-size:12px;margin:0}
+.dc::before{right:-52px;top:-52px;width:80px;height:80px;opacity:.4}
+.tclk .hd2{stroke:#fff;stroke-width:3}
+.tclk.on .hd2{stroke:#fff}
+.hd .wrap{max-width:none}
+@media(max-width:1099px){#dSum{order:1}#dNf{order:2}#dSt{order:3}#dEv{order:4}#dPr{order:5}}
+@media(min-width:1024px){.hd .wrap{padding-left:24px}}
+
+#v-today .hero::before,#v-today .hero::after{display:none}
+#v-today .hero .in{width:100%;padding:12px 0 0!important;min-height:0!important;flex-direction:row;justify-content:flex-start;align-items:center;gap:6px 14px}
+#v-today .hero .ul .b{background:#16181b;border-color:#2b2f34;color:#f4f5f6;min-height:38px;border-radius:10px}
+#v-today #note{color:#7d838b}
+
+@media(min-width:1024px){.tabs a .ln{display:inline!important;border:0!important;padding:0!important;margin:0!important;height:auto!important;background:none!important}}
+
+.dclk .tmw{display:grid!important;grid-auto-flow:column;justify-content:center;gap:12px 8px}.dclk .tclk{grid-row:1;grid-column:1/span 3;justify-self:center}.dclk .tmb{grid-row:2}
+
+@media(max-width:1023px){#aiFab{left:auto!important;right:14px!important;bottom:calc(74px + env(safe-area-inset-bottom))!important;min-height:44px;padding:0 14px!important;opacity:.95}.tmchip{left:12px;right:auto}}
 </style>
 </body></html>
