@@ -201,7 +201,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 <dialog id="dn"><form method="dialog" id="fn"><h2 id="dnH">数字を入れる</h2><label>日付<input id="nD" type="date" required></label><label><span id="nL">閲覧数</span><input id="nV" type="number" min="0" inputmode="numeric"></label><label id="nTl">登録者の合計<input id="nT" type="number" min="0" inputmode="numeric"></label><div class="ac"><button class="b k" value="ok">保存</button><button class="b s" type="button" data-x>やめる</button></div></form></dialog>
 <div id="tip" hidden></div>
 
-<script src="au-fb.js?v=20261222b"></script>
+<script src="au-fb.js?v=20261222c"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -713,11 +713,11 @@ function exUI(){const el=$('mnX');if(!el)return;const L=EXM.map(x=>({...x,n:exDa
 
 /* ---------- 個人フィード（小西だけ）：返信が必要なメール・LETUS ---------- */
 let PV={mail:null,letus:null};window.auPV=(m,l)=>{PV.mail=m;PV.letus=l;pvUI()};
-function pvBoot(){if(!own)return;['mail','letus'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
+let pvOn=0;function pvBoot(){if(pvOn)return;pvOn=1;['mail','letus'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
 function pvUI(){const M=PV.mail,L=PV.letus;
- if($('mcM')){$('mcM').hidden=!M;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
- if($('mcL')){$('mcL').hidden=!L;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
+ if($('mcM')){$('mcM').hidden=!M||M.none;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
+ if($('mcL')){$('mcL').hidden=!L||L.none;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
  pvBoot();sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
