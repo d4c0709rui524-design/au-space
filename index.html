@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="仕事スペース">
 <title>ACTION U 仕事スペース</title>
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" id="mf" href="manifest.json"><script>if(location.hash.startsWith("#wall~l=")){try{let b=location.hash.slice(8).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";localStorage.setItem("auLetus",JSON.stringify({t:new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))),at:Date.now()}))}catch(e){}history.replaceState(null,"","#wall")}if(location.hash==="#mini"||location.hash==="#wall"){document.getElementById("mf").href="manifest-mini.json";document.title="やること"}</script><meta name="theme-color" content="#0b0b0b"><link rel="apple-touch-icon" href="i/au.png">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <meta name="claude:search" content="ACTION Uの仕事用の管理画面。VAVELアプリ、VAVEL HP、神楽坂HP、ACTION U HP、関西学生ビジネスコンテストHPの閲覧数とお問い合わせを1か所で見て、担当者と対応状況、タスクを管理する。急ぐ順に仕事が並び、プロジェクトごとのチャンネルでメッセージやスレッド、未読、仕事の受け渡しができるSlackのようなチームチャットがある。方眼の白地に黒の太い文字、建築写真、赤・黄・水色の印。ダッシュボード、受信箱、運営ツール。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;900&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
@@ -540,13 +540,16 @@ function bellUI(){const b=$('bell');b.setAttribute('aria-pressed',nOn);b.textCon
 $('bell').addEventListener('click',async()=>{if(nOn){nOn=false;try{localStorage.auBell='0'}catch(e){}bellUI();say('通知を止めました');return}
  if(!canN){say('この端末では通知を使えません。iPhoneは「ホーム画面に追加」して開くと使えます');return}
  const p=await Notification.requestPermission();if(p!=='granted'){say('ブラウザで通知が止められています。サイトの設定から許可してください');return}
- nOn=true;try{localStorage.auBell='1'}catch(e){}bellUI();say('通知をオンにしました');ping('通知をオンにしました','この画面を開いている間、大事なことを知らせます。')});
+ nOn=true;try{localStorage.auBell='1'}catch(e){}bellUI();say('通知をオンにしました');pushReg();ping('通知をオンにしました','この画面を開いている間、大事なことを知らせます。')});
 function ping(t,b,tag){const o={body:b,tag,icon:'i/au.png',badge:'i/au.png'};if(navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification(t,o)).catch(()=>{});else try{const n=new Notification(t,o);n.onclick=()=>{window.focus();n.close()}}catch(e){}}
 function nfy(){if(!dbOK)return;const L=prio().filter(x=>(x.lv===1||/^(m|q)-/.test(x.k))&&(!x.who||x.who===who||who==='小西'&&!x.mt)),add=L.filter(x=>!nSeen.has(x.k));
  L.forEach(x=>nSeen.add(x.k));try{localStorage.auSeen=JSON.stringify([...nSeen].slice(-400))}catch(e){}
  if(nFirst){nFirst=0;return}if(!nOn||!add.length)return;
  if(add.length>2)ping(`新しい知らせが${add.length}件`,add.map(x=>x.h).slice(0,4).join('\n'),'au-many');else add.forEach(x=>ping(x.lv===1?'緊急：'+x.h:x.h,x.why+(x.sub?'\n'+String(x.sub).replace(/<[^>]*>/g,'').slice(0,80):''),x.k))}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* 画面を閉じていても届く通知（スマホ・パソコン）：この端末の受け取り先を本人だけの場所に登録する */
+const VAPID='BC7216cWKovVDdx5xFDPKZdyB9AIdA7JyKklRtpaTwGTcm0gZklnFPGVXxtUnSAxRnDRf9QUhVl70bT_GMMJVJA';
+async function pushReg(){try{if(!window.firebase||!firebase.messaging||!('serviceWorker' in navigator)||Notification.permission!=='granted')return;const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;const tok=await firebase.messaging().getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!tok)return;const id=tok.slice(-30).replace(/[^A-Za-z0-9_-]/g,'');await db.doc('priv/push/'+id).set({t:tok,ua:navigator.userAgent.slice(0,140),at:Date.now()})}catch(e){console.log('push:',e.message)}}
 
 /* ---------- 若狭：今日の段取り（具体的に） ---------- */
 function wkPlan(P,me){const S1=[],kv=k=>{try{return KPI[k][1]()}catch(e){return null}},num=v=>v==null?null:parseFloat(String(v).replace(/,/g,'')),top=[...P].sort((a,b)=>a.lv-b.lv||b.w-a.w).slice(0,3);
@@ -720,7 +723,7 @@ function letusLocal(){try{const o=JSON.parse(localStorage.getItem('auLetus')||'n
 
 /* 壁紙用の画面：新しく開き直したら、前の画面は自分から閉じる（3時間ごとの自動表示で重ならないように） */
 (()=>{if(!location.hash.startsWith('#wall')||!window.BroadcastChannel)return;const me=Date.now(),bc=new BroadcastChannel('au-wall');bc.onmessage=e=>{if(+e.data>me&&history.length<=2)window.close()};bc.postMessage(me)})();
-let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;letusLocal();['mail'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
+let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;if(nOn)pushReg();letusLocal();['mail'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
 function pvUI(){const M=PV.mail,L=PV.letus;
  if($('mcM')){$('mcM').hidden=!M||M.none;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${x.t?`<em class="mtg">${esc(x.t)}</em>`:''}${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
