@@ -780,7 +780,8 @@ function letusLocal(){try{const o=JSON.parse(localStorage.getItem('auLetus')||'n
 let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;if(nOn)pushReg();letusLocal();['mail','cal'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
 
-const mtc=x=>{const t=typeof x==='string'?x:(x.t||'')+' '+(x.s||'')+' '+(x.f||'');return /LETUS|TOEIC|IIBC/i.test(t)?'t-letus':/ミライ/.test(t)?'t-mirai':/電通|本間/.test(t)?'t-dentsu':/会社|問い合わせ|ACTION/i.test(t)?'t-au':/エントリー/.test(t)?'t-entry':''};
+const mtc0=t=>/LETUS|TOEIC|IIBC/i.test(t)?'t-letus':/ミライ式|ミライシキ|miraishiki/i.test(t)?'t-mirai':/電通|本間|dentsu|honma/i.test(t)?'t-dentsu':/会社|問い合わせ|ACTION/i.test(t)?'t-au':/エントリー/.test(t)?'t-entry':'';
+const mtc=x=>{if(typeof x==='string')return mtc0(x);if(/TOEIC|IIBC/i.test((x.s||'')+(x.f||'')))return 't-letus';const a=mtc0(x.t||'');if(a)return a;const t=(x.s||'')+' '+(x.f||'');return /LETUS|TOEIC|IIBC/i.test(t)?'t-letus':/ミライ/.test(t)?'t-mirai':/電通|本間/.test(t)?'t-dentsu':/会社|問い合わせ|ACTION/i.test(t)?'t-au':/エントリー/.test(t)?'t-entry':''};
 /* ===== 自分用カレンダー（Lifebear → Googleカレンダー → ここ） ===== */
 let caM=null,caSel=null;const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function calItems(){const R=[],me=typeof who!=='undefined'?who:'';
