@@ -969,7 +969,12 @@ function dashUI(){const D=$('dash');if(!D)return;const mine=isMine(),now=new Dat
   pr=card('dPr','▤','今日の勉強',`<button class="dlink" data-dgo="stl">管理</button>`,`<ul class="dpl">${SUBJ.map(j=>{const m=d[j.k]||0,p=Math.min(100,Math.round(m/j.g*100)),ts=stTest(j);return`<li><span class="pn2">${esc(j.n)}${ts?`<em class="${ts.n<=7?'hot':''}">テストまで${ts.n}日</em>`:''}</span><span class="pv2">${m} / ${j.g}分</span><span class="pb"><i style="width:${p}%"></i></span></li>`}).join('')}</ul>`)}
  const me=who||'小西',keys=[...(me==='林'?['kansai']:me==='小西'?['tokyo']:['tokyo','kansai']),'contest'];let E=[];keys.forEach(k=>{let l=[];try{l=JSON.parse((EVP[k]&&EVP[k].text)||'[]')}catch(e){}l.forEach(x=>{const a=dLeft(x.dl),b=dLeft(x.when);if((a==null||a<0)&&(b==null||b<0))return;const useA=a!=null&&a>=0;E.push({x,n:useA?a:b,lab:useA?'締切まで':'開催まで'})})});E.sort((p,q)=>p.n-q.n);
  const ev=card('dEv','▦','イベント・締切',`<button class="dlink" data-dgo="evl">すべて見る</button>`,E.length?`<ul class="del">${E.slice(0,4).map(e=>`<li data-dgo="evl" role="button" tabindex="0"><span class="dt"><b>${esc(e.x.t||'')}</b><small>${esc([e.x.when,e.x.where].filter(Boolean).join('・'))}</small></span><span class="dd${e.n<=7?' hot':''}"><small>${e.lab}</small><span>あと<b>${e.n}</b>日</span></span></li>`).join('')}</ul>`:'<p class="d0">これからのイベントはまだありません</p>');
- D.innerHTML=`<div class="dhd"><p>${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h1>おつかれさまです、${esc(me==='小西'?'CEO':me+'さん')}</h1></div><div class="dg${mine?'':' mem'}">${sum}${st}${pr}${nf}${ev}</div>`}
+ const OP=dFold(),run=!!(STM&&STM.t0),tg=[mine&&['dSt','◷ 勉強タイマー'],mine&&['dPr','▤ 今日の勉強'],['dEv','▦ イベント・締切']].filter(Boolean);
+ const isO=id=>OP[id]||(id==='dSt'&&run);
+ const wrap=(id,html)=>html?html.replace('<section class="dc" id="'+id+'"','<section class="dc dfold" id="'+id+'"'+(isO(id)?'':' hidden')):'';
+ D.innerHTML=`<div class="dhd"><p>${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h1>おつかwhichです</h1></div><div class="dtg" role="group" aria-label="開くもの">${tg.map(([id,l])=>`<button type="button" class="dtb" data-dtg="${id}" aria-pressed="${!!isO(id)}">${l}${id==='dSt'&&run?' <i>計測中</i>':''}</button>`).join('')}</div><div class="dg${mine?'':' mem'}">${sum}${nf}${wrap('dSt',st)}${wrap('dPr',pr)}${wrap('dEv',ev)}</div>`.replace('おつかwhichです',`おつかれさまです、${esc(me==='小西'?'CEO':me+'さん')}`)}
+function dFold(){try{return JSON.parse(localStorage.auDash||'{}')}catch(e){return{}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dtg]');if(!b)return;const o=dFold(),id=b.dataset.dtg,c=$(id),on=c?c.hidden:!o[id];o[id]=on;try{localStorage.auDash=JSON.stringify(o)}catch(x){}if(c){c.hidden=!on;if(on)c.scrollIntoView({behavior:'smooth',block:'nearest'})}b.setAttribute('aria-pressed',String(on))});
 document.addEventListener('click',e=>{const a=e.target.closest('#dash [data-dnp],#dash [data-dnk],#dash [data-dgo]');if(!a||e.target.closest('.tmw button'))return;
  if(a.dataset.dgo){const p=$(a.dataset.dgo);if(!p)return;const bt=document.querySelector(`[aria-controls="${a.dataset.dgo}"]`);if(p.hidden&&bt)bt.click();(bt||p).scrollIntoView({behavior:'smooth',block:'start'});return}
  npRows();const d=$('npop');try{if(!d.open)d.showModal()}catch(x){d.setAttribute('open','')}npDone=1;
@@ -1361,5 +1366,13 @@ html[data-theme=dark] .dc{box-shadow:none!important}
 .v .b.k,.v .b[aria-pressed=true]{background:var(--a-blue)!important;color:#fff!important}
 .v input:not([type=checkbox]):not([type=radio]),.v select,.v textarea{border-radius:10px!important;border:0!important;background:var(--a-card2)!important;color:var(--a-t0)!important}
 .v hr,.v .ln{border-color:var(--a-sep)!important}
+
+/* ホーム：ふだんは隠すカード */
+.dtg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.dtb{min-height:40px;padding:0 16px;border-radius:980px;border:0;background:var(--a-card,#1c1c1e);color:var(--a-t0,#fff);font:600 14px -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;cursor:pointer;box-shadow:0 1px 2px #0000000f}
+.dtb[aria-pressed=true]{background:var(--a-blue,#0a84ff);color:#fff}
+.dtb i{font-style:normal;font-size:11px;margin-left:4px;padding:2px 7px;border-radius:980px;background:var(--a-orange,#ff9f0a);color:#fff}
+.dc[hidden]{display:none!important}
+@media(min-width:1100px){.dg{grid-template-columns:1fr 1fr!important;grid-template-areas:none!important}#dSum,#dSt,#dPr,#dNf,#dEv{grid-area:auto!important}#dEv{grid-column:1/-1}}
 </style>
 </body></html>
