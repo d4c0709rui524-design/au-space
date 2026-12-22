@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="仕事スペース">
 <title>ACTION U 仕事スペース</title>
-<meta name="robots" content="noindex,nofollow"><link rel="manifest" id="mf" href="manifest.json"><script>if(location.hash==="#mini"){document.getElementById("mf").href="manifest-mini.json";document.title="やること"}</script><meta name="theme-color" content="#0b0b0b"><link rel="apple-touch-icon" href="i/au.png">
+<meta name="robots" content="noindex,nofollow"><link rel="manifest" id="mf" href="manifest.json"><script>if(location.hash==="#mini"||location.hash==="#wall"){document.getElementById("mf").href="manifest-mini.json";document.title="やること"}</script><meta name="theme-color" content="#0b0b0b"><link rel="apple-touch-icon" href="i/au.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 <meta name="claude:search" content="ACTION Uの仕事用の管理画面。VAVELアプリ、VAVEL HP、神楽坂HP、ACTION U HP、関西学生ビジネスコンテストHPの閲覧数とお問い合わせを1か所で見て、担当者と対応状況、タスクを管理する。急ぐ順に仕事が並び、プロジェクトごとのチャンネルでメッセージやスレッド、未読、仕事の受け渡しができるSlackのようなチームチャットがある。方眼の白地に黒の太い文字、建築写真、赤・黄・水色の印。ダッシュボード、受信箱、運営ツール。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@700;900&family=IBM+Plex+Mono:wght@500&display=swap">
@@ -123,7 +123,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 @media(max-width:760px){.nt{grid-template-columns:repeat(2,minmax(0,1fr))}.nt>:first-child,.nt>button{grid-column:1/-1}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{grid-template-columns:120px minmax(0,1fr) 30px}}
 </style>
 <section class="v" id="v-tasks" hidden><div class="wrap"><div class="sh"><div><h1>タスク</h1><p class="en">Tasks</p></div></div><details class="fd" id="tkA" style="margin:0 0 20px"><summary class="b k">タスクを追加</summary><form class="nt" id="nt"><label>やること<input id="tkT" required maxlength="120"></label><label>どこの<select id="tkS"></select></label><label>担当<select id="tkW"></select></label><label>期限<input id="tkD" type="date"></label><label>急ぎ具合<select id="tkP"></select></label><button class="b k">追加</button></form></details><div id="tl"></div></div></section>
-<section class="v" id="v-mini" hidden><div class="mn"><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
+<section class="v" id="v-mini" hidden><div class="mn"><div class="mnc" id="mnC"></div><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
 <div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol><h2 class="mn2">やること</h2><div id="mnP"></div><p class="mu mnu" id="mnU"></p></div></section>
 <section class="v" id="v-plan" hidden><div class="wrap"><div class="sh"><div><h1>計画</h1><p class="en">Plan</p></div></div>
 <div class="corp" id="corp"><h3>会社にする計画</h3><p class="mu">ACTION U はまだ株式会社ではありません。いつ株式会社にするか、株式をどう分けるかを、ここで決めて残します。決まったことは、税理士・司法書士に確かめてから登記してください。</p>
@@ -478,7 +478,7 @@ async function talkClick(t,d,e){
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mnu,[data-mo]'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});$('ml').addEventListener('scroll',closeM);
 
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function go(){const h=location.hash.slice(1),ch=h.startsWith('ch-')?h.slice(3):'',v=ch?'talk':['today','talk','inbox','sites','tasks','plan','inv','setup','mini'].includes(h)?h:'today';document.body.classList.toggle('mini',h==='mini');document.querySelectorAll('section.v').forEach(x=>x.hidden=x.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.classList.toggle('tk0',v==='talk');$('v-talk').classList.toggle('li',!ch);closeM();scrollTo(0,0);if(v==='talk')openCh(ch||cc,!!ch)}
+function go(){const h=location.hash.slice(1),ch=h.startsWith('ch-')?h.slice(3):'',wl=h==='wall'||(h==='mini'&&document.documentElement.classList.contains('is-plash-app')),v=ch?'talk':wl?'mini':['today','talk','inbox','sites','tasks','plan','inv','setup','mini'].includes(h)?h:'today';document.body.classList.toggle('mini',h==='mini'||wl);document.body.classList.toggle('wall',wl);if(wl)mini();document.querySelectorAll('section.v').forEach(x=>x.hidden=x.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.classList.toggle('tk0',v==='talk');$('v-talk').classList.toggle('li',!ch);closeM();scrollTo(0,0);if(v==='talk')openCh(ch||cc,!!ch)}
 addEventListener('hashchange',go);
 let numSite;
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
@@ -692,7 +692,7 @@ function mini(){if(!document.body.classList.contains('mini'))return;const me=who
  const d=new Date();$('mnD').textContent=`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;$('mnW').textContent=(ROLE[me]?.r||'')+' '+me;
  const S1=wkPlan(P,me);$('mnS').textContent=`若狭：${me}、今日は${S1.length}つ。上からやれ。`;$('mnL').innerHTML=S1.map(x=>`<li${x.u?' class="u"':''}>${esc(x.t)}</li>`).join('');
  $('mnP').innerHTML=P.slice(0,10).map(x=>`<div class="mi${x.lv===1?' u':''}"><b>${esc(x.h)}</b><span class="mu">${esc(x.why||'')}</span><div class="ac">${x.k.startsWith('t-')&&x.act?x.act:`<a class="b s" href="/#${x.k.startsWith('q-')?'inbox':x.k.startsWith('m-')?'talk':'today'}" target="_blank" rel="noopener">開く</a>`}</div></div>`).join('')||'<p class="mu">今のところ、やることはありません。</p>';
- $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件'}
+ $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';if($('mnC'))$('mnC').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件'}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
  sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
@@ -721,6 +721,18 @@ boot();
 .rp{border-top:1px solid var(--line);padding:10px 0}.rp.high{border-left:4px solid var(--red);padding-left:10px;border-radius:0}.vr{display:grid;gap:8px;margin:12px 0}
 .ivw{margin:0;padding:10px 14px 10px 30px;border-left:4px solid var(--red);border-radius:0;display:grid;gap:4px;font-size:14px}.rcp .ram{font-size:30px;font-weight:700;border-bottom:2px solid #000;padding:4px 40px 4px 0;margin:10px 0!important}.rcp .mu2{font-size:12px}.stamp{width:22mm;height:26mm;border:1px dashed #000;display:grid;place-items:center;font-size:11px;margin-top:6mm}
 body.mini .hd,body.mini .tabs,body.mini footer,body.mini .tst{display:none!important}body.mini{background:var(--bg)}
+.mnc{display:none}
+body.wall{background:#0b0b0b;color:#f4f1ea;--bg:#0b0b0b;--ink:#f4f1ea;--line:#333;--mute:#9a968e;--soft:#161616;overflow:hidden}
+body.wall .mn{max-width:none;min-height:100vh;box-sizing:border-box;padding:7vh 6vw 6vh 6vw;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:6vw;align-content:start}
+body.wall .mnc{display:block;grid-column:1;font:900 clamp(64px,9vw,150px)/1 Archivo,sans-serif;letter-spacing:-.02em}
+body.wall .mnh{grid-column:1}body.wall .mnh b{font-size:clamp(22px,2vw,34px)}body.wall .mnh span{font-size:18px}body.wall .mnh a{display:none}
+body.wall .mnt{grid-column:1;border-left-width:10px;padding:10px 0 10px 18px;margin-top:3vh}body.wall .mnt p{font-size:clamp(22px,2.2vw,36px)}
+body.wall .wkl{grid-column:1;font-size:clamp(17px,1.4vw,22px)!important;line-height:1.7}body.wall .wkl li.u{color:#ff5a4a}
+body.wall .mn2{grid-column:2;grid-row:1;align-self:end;font-size:22px;border-top-color:#f4f1ea}
+body.wall #mnP{grid-column:2;grid-row:2/6;align-self:start}body.wall .mi{padding:14px 0}body.wall .mi b{font-size:clamp(17px,1.3vw,22px)}body.wall .mi .mu{font-size:15px}
+body.wall .mi .ac .b{background:transparent;color:#f4f1ea;border-color:#f4f1ea}body.wall .mnu{grid-column:1;align-self:end;text-align:left}
+@media(max-width:900px){body.wall .mn{grid-template-columns:1fr}body.wall .mn2,body.wall #mnP{grid-column:1;grid-row:auto}}
+
 .mn{padding:14px 16px 24px;max-width:520px;margin:0 auto;display:grid;gap:10px}.mnh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.mnh b{font:900 20px Archivo,sans-serif}.mnh a{margin-left:auto;font-size:13px}
 .mnt{display:flex;gap:10px;align-items:flex-start;border-left:6px solid var(--red);padding:6px 0 6px 10px;border-radius:0}.mnt p{margin:0;font-weight:700;line-height:1.5}.mn .wkl{font-size:14px;margin:0}.mn2{font-size:16px;margin:10px 0 0;border-top:1px solid var(--ink);padding-top:10px}
 .mi{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid var(--line)}.mi b{font-size:15px}.mi.u b::before{content:"緊急 ";color:var(--red)}.mi .mu{font-size:13px}.mi .ac{margin-top:4px}.mi .ac .b{min-height:34px;padding:0 10px;font-size:13px}.mnu{font-size:12px;text-align:right}
