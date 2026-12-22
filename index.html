@@ -1374,5 +1374,34 @@ html[data-theme=dark] .dc{box-shadow:none!important}
 .dtb i{font-style:normal;font-size:11px;margin-left:4px;padding:2px 7px;border-radius:980px;background:var(--a-orange,#ff9f0a);color:#fff}
 .dc[hidden]{display:none!important}
 @media(min-width:1100px){.dg{grid-template-columns:1fr 1fr!important;grid-template-areas:none!important}#dSum,#dSt,#dPr,#dNf,#dEv{grid-area:auto!important}#dEv{grid-column:1/-1}}
+
+/* パソコンで見にくい所の修正（全画面） */
+:root{--line:var(--a-sep);--soft:var(--a-card2);--mute:var(--a-t2)}
+.sh{border-bottom:0!important;box-shadow:none!important;padding-bottom:4px!important;margin-bottom:14px!important}
+.v .b:not(.tmb):not(.k),.hd .b,.cah .b{background:var(--a-card)!important;color:var(--a-t0)!important;box-shadow:0 0 0 .5px var(--a-sep),0 1px 2px #0000000d!important}
+.v .b.k,.v #caA{background:var(--a-blue)!important;color:#fff!important;box-shadow:none!important}
+.v input:not([type=checkbox]):not([type=radio]),.v select,.v textarea{background:var(--a-card)!important;box-shadow:inset 0 0 0 1px var(--a-sep)!important;min-height:40px;padding-left:12px!important}
+.corp,#v-plan .corp,#v-inv .box,.v .card{border:0!important;border-radius:20px!important;background:var(--a-card)!important;box-shadow:0 1px 2px #0000000a,0 8px 24px #0000000a!important;padding:20px!important}
+html[data-theme=dark] .corp,html[data-theme=dark] .v .card{box-shadow:none!important}
+.corp input:not([type=checkbox]),.corp select,.corp textarea{background:var(--a-card2)!important;box-shadow:none!important}
+/* カレンダー */
+.cag{border-top:.5px solid var(--a-sep)!important;border-left:.5px solid var(--a-sep)!important;background:var(--a-card);border-radius:14px;overflow:hidden}
+.cag .w,.cag .d{border-right:.5px solid var(--a-sep)!important;border-bottom:.5px solid var(--a-sep)!important;color:var(--a-t0)}
+.cag .w{color:var(--a-t2)!important;font-weight:600!important;background:var(--a-card)}
+.cag .w:first-child{color:var(--a-red)!important}.cag .w:nth-child(7){color:var(--a-blue)!important}
+.cag .d:hover{background:var(--a-card2)!important}
+.cag .d.sel{outline:2px solid var(--a-blue)!important;outline-offset:-2px}
+.cag .d.t .n{background:var(--a-red)!important}
+.cag .d .n{font-weight:600!important}
+.cal{border-top:0!important}.cal .r{border-bottom:.5px solid var(--a-sep)!important}
+.cah h1{font-weight:700!important}
+/* 一覧の線を細く */
+.v .row,.v li,.v tr,.v td,.v th{border-color:var(--a-sep)!important}
+
+.sh>div{border-bottom:0!important;padding-bottom:0!important}
+.v .b.s{background:var(--a-card)!important;color:var(--a-t0)!important;box-shadow:0 0 0 .5px var(--a-sep)!important}
+.v .b.s[aria-pressed=true],.v .b.s.on{background:var(--a-blue)!important;color:#fff!important;box-shadow:none!important}
+.ent{color:var(--a-red)!important;font-weight:600!important}
+#v-sites .rb{background:var(--a-card)!important}
 </style>
 </body></html>
