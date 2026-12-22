@@ -158,7 +158,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 </style>
 <section class="v" id="v-tasks" hidden><div class="wrap"><div class="sh"><div><h1>タスク</h1><p class="en">Tasks</p></div></div><details class="fd" id="tkA" style="margin:0 0 20px"><summary class="b k">タスクを追加</summary><form class="nt" id="nt"><label>やること<input id="tkT" required maxlength="120"></label><label>どこの<select id="tkS"></select></label><label>担当<select id="tkW"></select></label><label>期限<input id="tkD" type="date"></label><label>急ぎ具合<select id="tkP"></select></label><button class="b k">追加</button></form></details><div id="tl"></div></div></section>
 <section class="v" id="v-mini" hidden><div class="mn"><div class="mnA"><div class="mnc" id="mnC"></div><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
-<div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol></div><div class="mnB"><div class="mcd"><h2 class="mn2">やること<small id="mnPn"></small></h2><div id="mnP"></div></div><div class="mcd"><h2 class="mn2">試験・締切<small id="mnXn"></small></h2><div id="mnY"></div><div id="mnX"></div></div><div class="mcd" id="mcM" hidden><h2 class="mn2">返信が必要<small id="mnMn"></small></h2><div id="mnM"></div></div><div class="mcd" id="mcL" hidden><h2 class="mn2">LETUS 課題<small id="mnLn"></small></h2><div id="mnLe"></div></div></div><p class="mu mnu" id="mnU"></p></div></section>
+<div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol></div><div class="mnB"><div class="mcd"><h2 class="mn2">やること<small id="mnPn"></small></h2><div id="mnP"></div></div><div class="mcd" id="mcX"><h2 class="mn2">試験・締切<small id="mnXn"></small></h2><div id="mnY"></div><div id="mnX"></div></div><div class="mcd" id="mcM" hidden><h2 class="mn2">返信が必要<small id="mnMn"></small></h2><div id="mnM"></div></div><div class="mcd" id="mcL" hidden><h2 class="mn2">LETUS 課題<small id="mnLn"></small></h2><div id="mnLe"></div></div></div><p class="mu mnu" id="mnU"></p></div></section>
 <section class="v" id="v-plan" hidden><div class="wrap"><div class="sh"><div><h1>計画</h1><p class="en">Plan</p></div></div>
 <div class="corp" id="corp"><h3>会社にする計画</h3><p class="mu">ACTION U はまだ株式会社ではありません。いつ株式会社にするか、株式をどう分けるかを、ここで決めて残します。決まったことは、税理士・司法書士に確かめてから登記してください。</p>
 <form id="cpF" style="display:grid;gap:12px"><div class="g3"><label>株式会社にする予定（月）<input id="cpW" type="month"></label><label>資本金の予定（円）<input id="cpC" type="number" min="0" step="1"></label><label>決まり具合<select id="cpS"><option value="0">話し合い中</option><option value="1">決まった</option><option value="2">登記した</option></select></label></div>
@@ -568,7 +568,7 @@ function conns(){const A=gid(C.day),Q=gid(C.inq),row=(n,t,ok)=>`<div class="tk" 
 $('qS').innerHTML=S.map(s=>`<option value="${s.id}">${esc(s.n)}</option>`).join('');$('tkP').innerHTML=LVN.map((t,i)=>`<option value="${i}">${t}</option>`).join('');$('tkS').innerHTML='<option value="">全体</option>'+$('qS').innerHTML;$('tkW').innerHTML='<option value="">未定</option>'+WHO.map(w=>`<option>${w}</option>`).join('');
 
 /* ===== ここから：独自ドメイン版で足したもの（ログインした人ごとの画面・招待・通知・若狭の段取り・VAVEL・計画・請求書） ===== */
-const ME=()=>window.auMe?.()||{};
+const ME=()=>window.auMe?.()||{};const isMine=()=>!!ME().owner;
 let REQ={};const PJL=['会社','VAVEL','KIITE','WEB / APP UI','PR / SNS','KSBC','神楽広研','TEAM'];
 const VROLE={小西:'',林:'MODERATOR',乾:'MARKETING',若狭:'ANALYST',大山:'DEVELOPER'};
 const VROLEN={'':'つけない',MODERATOR:'通報とお問い合わせ',SUPPORT:'お問い合わせだけ',MARKETING:'広報・数字',DEVELOPER:'開発',ANALYST:'数字を見るだけ',EXECUTIVE:'経営（数字・お金）'};
@@ -763,7 +763,7 @@ const EXM=[
  {d:'2027-03-14',t:'TOEIC 公開テスト',k:'test'},
  {d:'2027-03-28',t:'中国語検定 第120回',k:'test'}];
 function exDays(d){const a=new Date(d+'T00:00:00+09:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)}
-function exUI(){const el=$('mnX');if(!el)return;const L=EXM.map(x=>({...x,n:exDays(x.d)})).filter(x=>x.n>=0).slice(0,6);
+function exUI(){const el=$('mnX');if(!el)return;if($('mcX'))$('mcX').hidden=!isMine();if(!isMine())return;const L=EXM.map(x=>({...x,n:exDays(x.d)})).filter(x=>x.n>=0).slice(0,6);
  el.innerHTML=L.map(x=>{const d=new Date(x.d+'T00:00:00+09:00');return `<div class="mi${x.n<=7?' u':''}"><b>${/TOEIC/.test(x.t)?'<em class="mtg t-letus">TOEIC</em>':/中国語|中検/.test(x.t)?'<em class="mtg">中検</em>':''}${x.n===0?'今日':'あと'+x.n+'日'}　${esc(x.t)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${x.k==='apply'?'・申込':''}</span>${x.url?`<div class="ac"><a class="b s" href="${x.url}" target="_blank" rel="noopener">公式を開く</a></div>`:''}</div>`}).join('')||'<p class="mu">近い試験はありません。</p>';
  const T=EXM.find(x=>x.sub&&exDays(x.d)>=0),Y=$('mnY');if(Y){if(T&&exDays(T.d)<=21){const n=exDays(T.d),sb=T.sub[new Date().getDate()%T.sub.length];Y.innerHTML=`<div class="mst"><span>今日の勉強</span><b>${esc(sb)}　60分</b><em>テストまであと${n}日</em></div>`}else Y.innerHTML=''}
  if($('mnXn'))$('mnXn').textContent=L.length+'件';if($('mnPn'))$('mnPn').textContent=$('mnP').querySelectorAll('.mi').length+'件'}
@@ -786,7 +786,7 @@ const mtc=x=>{if(typeof x==='string')return mtc0(x);if(/TOEIC|IIBC/i.test((x.s||
 let caM=null,caSel=null;const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function calItems(){const R=[],me=typeof who!=='undefined'?who:'';
  const C=PV.cal&&!PV.cal.none?PV.cal.L:[];C.forEach(x=>{const st=new Date(x.st);R.push({d:ymdL(st),at:+st,tm:x.ad?'終日':st.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}),t:x.s,k:'Lifebear'+(x.c?'・'+x.c:''),c:'c-lb'})});
- (typeof EXM!=='undefined'?EXM:[]).forEach(x=>R.push({d:x.d,at:+new Date(x.d+'T00:00:00+09:00'),tm:'終日',t:x.t,k:x.k==='apply'?'試験の申込締切':'試験',c:'c-ex'}));
+ (typeof EXM!=='undefined'&&isMine()?EXM:[]).forEach(x=>R.push({d:x.d,at:+new Date(x.d+'T00:00:00+09:00'),tm:'終日',t:x.t,k:x.k==='apply'?'試験の申込締切':'試験',c:'c-ex'}));
  const L=PV.letus&&!PV.letus.none?PV.letus.L:[];L.forEach(x=>{const d=new Date(x.at);R.push({d:ymdL(d),at:x.at,tm:d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}),t:x.s,k:'LETUS 課題'+(x.c?'・'+x.c:''),c:'c-le'})});
  try{tl().filter(t=>!t.done&&t.due&&(!t.who||t.who===me)).forEach(t=>R.push({d:t.due,at:+new Date(t.due+'T23:59:00+09:00'),tm:'期限',t:t.t,k:'タスク',c:'c-tk'}))}catch(e){}
  return R.sort((a,b)=>a.at-b.at)}
@@ -801,7 +801,7 @@ function calUI(){if(!$('caG'))return;const now=new Date();if(!caM)caM=new Date(n
  const sd=new Date(caSel+'T00:00:00'),SL=by[caSel]||[];
  $('caL').innerHTML=`<h2>${sd.getMonth()+1}/${sd.getDate()}（${'日月火水木金土'[sd.getDay()]}）</h2>`+(SL.map(x=>`<div class="r ${x.c}"><span class="tm">${x.tm}</span><span><b>${esc(x.t)}</b><span class="k">${esc(x.k)}</span></span></div>`).join('')||'<p class="mu" style="padding:6px 0">予定はありません。</p>');
  const q=caSel.replace(/-/g,'');$('caA').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&dates=${q}/${q}&text=`;
- $('caS').textContent=PV.cal&&!PV.cal.none?`Lifebear（Googleカレンダー経由）・試験・LETUS・自分のタスクをまとめて表示　${PV.cal.at?new Date(PV.cal.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新':''}`:'試験・LETUS・自分のタスクを表示中。Lifebearの予定はつなぐと出ます。'}
+ $('caS').textContent=PV.cal&&!PV.cal.none?`Lifebear（Googleカレンダー経由）・試験・LETUS・自分のタスクをまとめて表示　${PV.cal.at?new Date(PV.cal.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新':''}`:(isMine()?'試験・LETUS・':'')+'自分のタスクを表示中。'+(isMine()?'Lifebearの予定はつなぐと出ます。':'')}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-cd],#caP,#caN,#caD');if(!t)return;if(t.dataset.cd){caSel=t.dataset.cd;const d=new Date(caSel+'T00:00:00');if(d.getMonth()!==caM.getMonth())caM=new Date(d.getFullYear(),d.getMonth(),1)}else if(t.id==='caD'){const n=new Date();caM=new Date(n.getFullYear(),n.getMonth(),1);caSel=ymdL(n)}else{calGo(t.id==='caP'?-1:1);return}calUI()});
 
 /* ===== スワイプ・スクロール ===== */
@@ -821,7 +821,7 @@ let npDone=0;function npRows(){const M=PV.mail,L=PV.letus,A=M&&!M.none?M.L:[],B=
  const R=[...A.map(x=>{const lb=/TOEIC|IIBC/i.test((x.s||'')+(x.f||''))?'TOEIC':(x.t||'メール').replace('問い合わせ','問合せ');return`<a class="npi ${mtc(x)}${Date.now()-x.at<6*36e5?' nw':''}" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id||'')}" target="_blank" rel="noopener"><span class="nh"><span class="tg">${esc(lb)}</span><span class="tm">${tm(x.at)}</span></span><b>${esc(x.s)}</b><span class="su">${esc(x.f||'')}</span></a>`}),
  ...B.map(x=>{const n=Math.ceil((x.at-Date.now())/864e5);return`<div class="npi t-letus${n<=2?' nw':''}"><span class="nh"><span class="tg">LETUS</span><span class="tm">${tm(x.at)}まで</span></span><b>${esc(x.s)}</b><span class="su">${n<=0?'今日まで':'あと'+n+'日'}${x.c?'・'+esc(x.c):''}</span></div>`})];
  $('npL').innerHTML=R.join('')||'<p class="np0">いま知らせることはありません。</p>';$('npC').textContent=R.length;$('npN').textContent=R.length?`新しい通知が ${R.length} 件あります`:'通知はありません'}
-function npShow(){if(npDone)return;const d=$('npop');if(!d)return;npDone=1;npRows();try{d.showModal()}catch(e){d.setAttribute('open','')}}
+function npShow(){if(npDone)return;const d=$('npop');if(!d)return;npRows();if(!isMine()&&$('npC').textContent==='0')return;npDone=1;try{d.showModal()}catch(e){d.setAttribute('open','')}}
 document.addEventListener('click',e=>{if(e.target.closest('#npop .npx,#npop .npok')||e.target.id==='npop')$('npop').close()});
 setTimeout(npShow,4000);
 function pvUI(){const M=PV.mail,L=PV.letus;if(!$('v-cal')?.hidden)calUI();if($('nfl')){const A=(M&&!M.none?M.L:[]),B=(L&&!L.none?L.L:[]);$('rs-sNf').textContent=(A.length+B.length)?`メール ${A.length}件・課題 ${B.length}件`:'';$('nfl').innerHTML=(A.map(x=>`<div class="it" style="display:block"><b>${x.t?`<em class="mtg ${mtc(x)}">${esc(/TOEIC|IIBC/i.test((x.s||"")+(x.f||""))?"TOEIC":x.t)}</em>`:''}${esc(x.s)}</b><br><span class="mu">${esc(x.f)}・${agoP(x.at)}</span>${x.id?` <a href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a>`:''}</div>`).join('')+B.map(x=>`<div class="it" style="display:block"><b><em class="mtg t-letus">LETUS</em>${esc(x.s)}</b><br><span class="mu">${new Date(x.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''))||'<p class="mu">いま知らせることはありません。</p>'}
