@@ -189,6 +189,16 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 @media(max-width:600px){.rw{padding:10px 16px;min-height:76px;gap:12px}.rs{font-size:14px}.pn{padding:0 16px 18px}#secs{padding-top:16px}}
 </style></main><style>footer{background:#101010;color:#f6f6f3;border-top:5px solid;border-image:linear-gradient(90deg,#ff2020 33.3%,#ffd600 33.3% 66.6%,#28cbef 66.6%) 1;overflow:hidden}footer p{font:900 28px/1 Archivo,sans-serif;letter-spacing:-.045em;padding:24px 0;margin:0}</style><footer><div class="wrap"><p>ACTION U</p></div></footer>
 <div id="mnu" hidden data-m=""></div>
+<dialog id="npop" aria-labelledby="npH"><div class="nph"><h2 id="npH">通知</h2><span id="npN"></span><button class="npx" type="button" aria-label="閉じる">×</button></div><div id="npL"></div><button class="b npok" type="button">閉じる</button></dialog>
+<style>
+#npop{background:#0b0b0b;color:#f6f6f3;border:0;border-top:6px solid #e60012;padding:22px 22px 18px;width:min(560px,calc(100vw - 24px));max-height:min(80dvh,720px);display:none;flex-direction:column;--ink:#f6f6f3;--mute:#b4b4b0;--line:#ffffff2e;--bg:#0b0b0b}
+#npop[open]{display:flex}#npop::backdrop{background:#000b}
+#npop .nph{display:flex;align-items:center;gap:12px;margin-bottom:10px}#npop h2{font-size:24px;flex:1}#npN{color:#b4b4b0;font-size:14px}
+#npop .npx{background:none;border:0;color:#f6f6f3;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
+#npL{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}#npL .it{border-top:1px solid #ffffff2e;padding:12px 0}#npL .it b{line-height:1.5}#npL a{color:#28cbef}#npL .mtg{background:#e60012;color:#fff}
+#npop .npok{margin-top:14px;background:#f6f6f3;color:#0b0b0b;border:0;min-height:48px;font-weight:700;width:100%}
+</style>
+
 <div id="gate" class="gate" data-v="load"><div class="gbox"><p class="glg"><b>ACTION U</b> 仕事スペース</p>
 <p class="gld">読み込んでいます…</p>
 <div class="gapp" id="gApp" hidden><b>このままではログインできません</b><p>LINE・Instagram などのアプリの中では、Googleのログインが使えません。右上のメニューから「Safariで開く」「ブラウザで開く」を選んでください。</p><button type="button" class="b s" id="gCopy">このページのURLをコピー</button></div>
@@ -728,7 +738,14 @@ function letusLocal(){try{const o=JSON.parse(localStorage.getItem('auLetus')||'n
 (()=>{if(!location.hash.startsWith('#wall')||!window.BroadcastChannel)return;const me=Date.now(),bc=new BroadcastChannel('au-wall');bc.onmessage=e=>{if(+e.data>me&&history.length<=2)window.close()};bc.postMessage(me)})();
 let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;if(nOn)pushReg();letusLocal();['mail'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
+
+/* 開いたら最初に通知を黒いポップで出す */
+let npDone=0;function npShow(){if(npDone)return;const d=$('npop');if(!d||!$('nfl'))return;npDone=1;$('npL').innerHTML=$('nfl').innerHTML;$('npN').textContent=$('rs-sNf').textContent;try{d.showModal()}catch(e){d.setAttribute('open','')}}
+document.addEventListener('click',e=>{if(e.target.closest('#npop .npx,#npop .npok')||e.target.id==='npop')$('npop').close()});
+setTimeout(npShow,4000);
 function pvUI(){const M=PV.mail,L=PV.letus;if($('nfl')){const A=(M&&!M.none?M.L:[]),B=(L&&!L.none?L.L:[]);$('rs-sNf').textContent=(A.length+B.length)?`メール ${A.length}件・課題 ${B.length}件`:'';$('nfl').innerHTML=(A.map(x=>`<div class="it" style="display:block"><b>${x.t?`<em class="mtg">${esc(x.t)}</em>`:''}${esc(x.s)}</b><br><span class="mu">${esc(x.f)}・${agoP(x.at)}</span>${x.id?` <a href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a>`:''}</div>`).join('')+B.map(x=>`<div class="it" style="display:block"><b><em class="mtg">LETUS</em>${esc(x.s)}</b><br><span class="mu">${new Date(x.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''))||'<p class="mu">いま知らせることはありません。</p>'}
+ if($('npop')?.open){$('npL').innerHTML=$('nfl').innerHTML;$('npN').textContent=$('rs-sNf').textContent}
+ if(M&&!M.none&&!npDone)setTimeout(npShow,300);
  if($('mcM')){$('mcM').hidden=!M||M.none;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${x.t?`<em class="mtg">${esc(x.t)}</em>`:''}${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
  if($('mcL')){$('mcL').hidden=!L||L.none;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
