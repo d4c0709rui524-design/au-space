@@ -713,7 +713,7 @@ function exUI(){const el=$('mnX');if(!el)return;const L=EXM.map(x=>({...x,n:exDa
 
 /* ---------- 個人フィード（小西だけ）：返信が必要なメール・LETUS ---------- */
 let PV={mail:null,letus:null};window.auPV=(m,l)=>{PV.mail=m;PV.letus=l;pvUI()};
-let pvOn=0;function pvBoot(){if(pvOn)return;pvOn=1;['mail','letus'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
+let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;['mail'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
 function pvUI(){const M=PV.mail,L=PV.letus;
  if($('mcM')){$('mcM').hidden=!M||M.none;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
