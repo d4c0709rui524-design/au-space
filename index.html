@@ -22,6 +22,7 @@ label{display:block;font-size:14px;color:var(--mute)}label>input,label>select,la
 .sq{display:inline-block;width:11px;height:11px;flex:none;background:var(--c)}.l1{--c:var(--r)}.l2{--c:var(--yel)}.l3{--c:var(--cy)}
 .mu{color:var(--mute);font-size:14px}.red{color:var(--red)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#talk{display:none!important}.mnt .wk,.mnt svg{display:none!important}
 </style></head><body>
 <style>
 .hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
@@ -693,7 +694,7 @@ $('cpF').addEventListener('submit',async e=>{e.preventDefault();const x=cpRead()
 /* ---------- ミニ画面（#mini：デスクトップに出しておく自分のやること） ---------- */
 function mini(){if(!document.body.classList.contains('mini'))return;const me=who||'小西',A=prio().filter(x=>x.who===me||(!x.who&&(!x.site||OWN[x.site]===me))||(me==='小西'&&!x.who)),now=Date.now(),P=A.filter(x=>!((Z[x.k]?.until||0)>now)).sort((a,b)=>a.lv-b.lv||b.w-a.w);
  const d=new Date();$('mnD').textContent=`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;$('mnW').textContent=(ROLE[me]?.r||'')+' '+me;
- const S1=wkPlan(P,me);$('mnS').textContent=`若狭：${me}、今日は${S1.length}つ。上からやれ。`;$('mnL').innerHTML=S1.map(x=>`<li${x.u?' class="u"':''}>${esc(x.t)}</li>`).join('');
+ const S1=wkPlan(P,me);$('mnS').textContent=`今日の段取り：${S1.length}つ（上から順に）`;$('mnL').innerHTML=S1.map(x=>`<li${x.u?' class="u"':''}>${esc(x.t)}</li>`).join('');
  $('mnP').innerHTML=P.slice(0,10).map(x=>`<div class="mi${x.lv===1?' u':''}"><b>${esc(x.h)}</b><span class="mu">${esc(x.why||'')}</span><div class="ac">${x.k.startsWith('t-')&&x.act?x.act:`<a class="b s" href="/#${x.k.startsWith('q-')?'inbox':x.k.startsWith('m-')?'talk':'today'}" target="_blank" rel="noopener">開く</a>`}</div></div>`).join('')||'<p class="mu">今のところ、やることはありません。</p>';
  $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';if($('mnC'))$('mnC').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件';exUI();pvUI()}
 
