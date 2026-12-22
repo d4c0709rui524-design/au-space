@@ -717,6 +717,9 @@ let PV={mail:null,letus:null};window.auPV=(m,l)=>{PV.mail=m;PV.letus=l;pvUI()};
 function letusLocal(){try{const o=JSON.parse(localStorage.getItem('auLetus')||'null');if(!o||!o.t)return;const now=Date.now(),end=now+21*864e5,out=[],dt=v=>{const m=(v||'').match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z)?)?/);if(!m)return 0;if(!m[4])return new Date(+m[1],m[2]-1,+m[3],23,59).getTime();return m[7]?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]):new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]).getTime()};
  o.t.split('BEGIN:VEVENT').slice(1).forEach(b=>{const g=k=>{const m=b.match(new RegExp('^'+k+'[^:\\n]*:(.*)$','m'));return m?m[1].trim():''};const at=dt(g('DTEND')||g('DTSTART'));if(!at||at<now-864e5||at>end)return;out.push({s:g('SUMMARY').replace(/\\,/g,',').replace(/\\n/g,' ').slice(0,120),c:g('CATEGORIES').slice(0,60),at})});
  PV.letus={L:out.sort((a,b)=>a.at-b.at).slice(0,15),at:o.at};pvUI()}catch(e){}}
+
+/* 壁紙用の画面：新しく開き直したら、前の画面は自分から閉じる（3時間ごとの自動表示で重ならないように） */
+(()=>{if(!location.hash.startsWith('#wall')||!window.BroadcastChannel)return;const me=Date.now(),bc=new BroadcastChannel('au-wall');bc.onmessage=e=>{if(+e.data>me&&history.length<=2)window.close()};bc.postMessage(me)})();
 let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;letusLocal();['mail'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
 function pvUI(){const M=PV.mail,L=PV.letus;
