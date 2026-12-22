@@ -195,7 +195,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 #npop[open]{display:flex}#npop::backdrop{background:#000b}
 #npop .nph{display:flex;align-items:center;gap:12px;margin-bottom:10px}#npop h2{font-size:24px;flex:1}#npN{color:#b4b4b0;font-size:14px}
 #npop .npx{background:none;border:0;color:#f6f6f3;font-size:28px;min-width:44px;min-height:44px;cursor:pointer}
-#npL{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}#npL .it{border-top:1px solid #ffffff2e;padding:12px 0}#npL .it b{line-height:1.5}#npL a{color:#28cbef}#npL .mtg{background:#e60012;color:#fff}
+#npL{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}#npL .it{border-top:1px solid #ffffff2e;padding:12px 0}#npL .it b{line-height:1.5}#npL a{color:#28cbef}
 #npop .npok{margin-top:14px;background:#f6f6f3;color:#0b0b0b;border:0;min-height:48px;font-weight:700;width:100%}
 </style>
 
@@ -723,7 +723,7 @@ const EXM=[
  {d:'2027-03-28',t:'中国語検定 第120回',k:'test'}];
 function exDays(d){const a=new Date(d+'T00:00:00+09:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)}
 function exUI(){const el=$('mnX');if(!el)return;const L=EXM.map(x=>({...x,n:exDays(x.d)})).filter(x=>x.n>=0).slice(0,6);
- el.innerHTML=L.map(x=>{const d=new Date(x.d+'T00:00:00+09:00');return `<div class="mi${x.n<=7?' u':''}"><b>${x.n===0?'今日':'あと'+x.n+'日'}　${esc(x.t)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${x.k==='apply'?'・申込':''}</span>${x.url?`<div class="ac"><a class="b s" href="${x.url}" target="_blank" rel="noopener">公式を開く</a></div>`:''}</div>`}).join('')||'<p class="mu">近い試験はありません。</p>';
+ el.innerHTML=L.map(x=>{const d=new Date(x.d+'T00:00:00+09:00');return `<div class="mi${x.n<=7?' u':''}"><b>${/TOEIC/.test(x.t)?'<em class="mtg t-letus">TOEIC</em>':/中国語|中検/.test(x.t)?'<em class="mtg">中検</em>':''}${x.n===0?'今日':'あと'+x.n+'日'}　${esc(x.t)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${x.k==='apply'?'・申込':''}</span>${x.url?`<div class="ac"><a class="b s" href="${x.url}" target="_blank" rel="noopener">公式を開く</a></div>`:''}</div>`}).join('')||'<p class="mu">近い試験はありません。</p>';
  const T=EXM.find(x=>x.sub&&exDays(x.d)>=0),Y=$('mnY');if(Y){if(T&&exDays(T.d)<=21){const n=exDays(T.d),sb=T.sub[new Date().getDate()%T.sub.length];Y.innerHTML=`<div class="mst"><span>今日の勉強</span><b>${esc(sb)}　60分</b><em>テストまであと${n}日</em></div>`}else Y.innerHTML=''}
  if($('mnXn'))$('mnXn').textContent=L.length+'件';if($('mnPn'))$('mnPn').textContent=$('mnP').querySelectorAll('.mi').length+'件'}
 
@@ -739,14 +739,15 @@ function letusLocal(){try{const o=JSON.parse(localStorage.getItem('auLetus')||'n
 let pvOn=0;addEventListener('message',e=>{if(!/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin))return;const d=e.data||{};if(d.type!=='au-letus'||!Array.isArray(d.items))return;PV.letus={L:d.items.slice(0,15).map(x=>({s:String(x.s||'').slice(0,120),c:String(x.c||'').slice(0,60),at:+x.at||0})),at:Date.now(),none:!!d.none};pvUI()});function pvBoot(){if(pvOn)return;pvOn=1;if(nOn)pushReg();letusLocal();['mail'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
 const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
 
+const mtc=x=>{const t=typeof x==='string'?x:(x.t||'')+' '+(x.s||'')+' '+(x.f||'');return /LETUS|TOEIC|IIBC/i.test(t)?'t-letus':/ミライ/.test(t)?'t-mirai':/電通|本間/.test(t)?'t-dentsu':/会社|問い合わせ|ACTION/i.test(t)?'t-au':/エントリー/.test(t)?'t-entry':''};
 /* 開いたら最初に通知を黒いポップで出す */
 let npDone=0;function npShow(){if(npDone)return;const d=$('npop');if(!d||!$('nfl'))return;npDone=1;$('npL').innerHTML=$('nfl').innerHTML;$('npN').textContent=$('rs-sNf').textContent;try{d.showModal()}catch(e){d.setAttribute('open','')}}
 document.addEventListener('click',e=>{if(e.target.closest('#npop .npx,#npop .npok')||e.target.id==='npop')$('npop').close()});
 setTimeout(npShow,4000);
-function pvUI(){const M=PV.mail,L=PV.letus;if($('nfl')){const A=(M&&!M.none?M.L:[]),B=(L&&!L.none?L.L:[]);$('rs-sNf').textContent=(A.length+B.length)?`メール ${A.length}件・課題 ${B.length}件`:'';$('nfl').innerHTML=(A.map(x=>`<div class="it" style="display:block"><b>${x.t?`<em class="mtg">${esc(x.t)}</em>`:''}${esc(x.s)}</b><br><span class="mu">${esc(x.f)}・${agoP(x.at)}</span>${x.id?` <a href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a>`:''}</div>`).join('')+B.map(x=>`<div class="it" style="display:block"><b><em class="mtg">LETUS</em>${esc(x.s)}</b><br><span class="mu">${new Date(x.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''))||'<p class="mu">いま知らせることはありません。</p>'}
+function pvUI(){const M=PV.mail,L=PV.letus;if($('nfl')){const A=(M&&!M.none?M.L:[]),B=(L&&!L.none?L.L:[]);$('rs-sNf').textContent=(A.length+B.length)?`メール ${A.length}件・課題 ${B.length}件`:'';$('nfl').innerHTML=(A.map(x=>`<div class="it" style="display:block"><b>${x.t?`<em class="mtg ${mtc(x)}">${esc(/TOEIC|IIBC/i.test((x.s||"")+(x.f||""))?"TOEIC":x.t)}</em>`:''}${esc(x.s)}</b><br><span class="mu">${esc(x.f)}・${agoP(x.at)}</span>${x.id?` <a href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a>`:''}</div>`).join('')+B.map(x=>`<div class="it" style="display:block"><b><em class="mtg t-letus">LETUS</em>${esc(x.s)}</b><br><span class="mu">${new Date(x.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',weekday:'short',hour:'2-digit',minute:'2-digit'})}</span></div>`).join(''))||'<p class="mu">いま知らせることはありません。</p>'}
  if($('npop')?.open){$('npL').innerHTML=$('nfl').innerHTML;$('npN').textContent=$('rs-sNf').textContent}
  if(M&&!M.none&&!npDone)setTimeout(npShow,300);
- if($('mcM')){$('mcM').hidden=!M||M.none;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${x.t?`<em class="mtg">${esc(x.t)}</em>`:''}${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
+ if($('mcM')){$('mcM').hidden=!M||M.none;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${x.t?`<em class="mtg ${mtc(x)}">${esc(/TOEIC|IIBC/i.test((x.s||"")+(x.f||""))?"TOEIC":x.t)}</em>`:''}${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
  if($('mcL')){$('mcL').hidden=!L||L.none;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
@@ -801,4 +802,12 @@ body.wall .mnu{text-align:right;margin:0}.mtg{font-style:normal;font-size:11px;f
 .ip table{width:100%;border-collapse:collapse;margin:8mm 0 4mm}.ip th,.ip td{border:1px solid #000;padding:6px 8px}.ip th{background:#eee}.ip td:nth-child(n+2){text-align:right;white-space:nowrap}.isum{text-align:right}.ibk{border:1px solid #000;padding:8px 12px;margin-top:6mm}.inote{margin-top:4mm!important}}
 .dk .b{background:none}.dk .b[aria-pressed=true]{background:var(--ink);color:var(--bg)}.dk .b.k,.dk .b:hover{background:var(--ink);color:var(--bg)}dialog h2{font-size:24px}</style>
 <script type="module">const h=self.claude?.hot,I=['tkT','tkS','tkW','tkD','qS','qN','qC','qT','cAdmin','cDay','cInq'],$=i=>document.getElementById(i);h?.snapshot?.(()=>({f:I.map(i=>[i,$(i).value]),q:$('dq').open}));h?.ready?.(d=>{d?.f?.forEach(([i,v])=>{if(v&&$(i))$(i).value=v});if(d?.q)$('dq').showModal()})</script>
+<style>
+html body .mtg{border:2px solid transparent;color:#fff;background:#77776f}
+html body .mtg.t-letus{background:#ff7a00;border-color:#ff7a00;color:#fff}
+html body .mtg.t-mirai{background:#1e6bff;border-color:#1e6bff;color:#fff}
+html body .mtg.t-dentsu{background:#8a8a85;border-color:#8a8a85;color:#fff}
+html body .mtg.t-au{background:#0b0b0b;border-color:#28cbef;color:#28cbef}
+html body .mtg.t-entry{background:#e60012;border-color:#e60012;color:#fff}
+</style>
 </body></html>
