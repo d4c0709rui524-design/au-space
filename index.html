@@ -45,7 +45,8 @@ html body.wall .mcd[hidden]{display:none}
  html body.wall .mnu{font-size:10px}
 }
 @media(max-width:820px) and (max-height:700px){html body.wall .mnc{font-size:34px}html body.wall #mnP .mi:nth-child(n+3),html body.wall #mnX .mi:nth-child(n+3),html body.wall #mnM .mi:nth-child(n+4){display:none}}
-#talk{display:none!important}.mnt .wk,.mnt svg{display:none!important}
+#talk{display:none!important}
+@media(max-width:760px){#v-inv>*{display:none!important}#v-inv::before{content:'書類づくり（見積書・請求書・納品書・領収書）はパソコンだけの機能です。パソコンで開いてください。';display:block;padding:48px 20px;font-weight:700;line-height:1.7}}.mnt .wk,.mnt svg{display:none!important}
 </style></head><body>
 <style>
 .hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
@@ -57,7 +58,7 @@ html body.wall .mcd[hidden]{display:none}
 @media(max-width:760px){.tabs .pc{display:none}.mb{display:block;margin-left:auto;padding:10px 4px}#rf{margin-left:0}.hd .wrap{height:56px;gap:12px}.tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;height:60px;background:var(--bg);border-top:1px solid var(--line);gap:0}.tabs a{flex:1;padding:0 2px;justify-content:center;font-size:13px;border-bottom:0;border-top:3px solid transparent;position:relative}.tabs i{position:absolute;top:3px;right:4%}.tabs a{font-size:12px;letter-spacing:-.02em}.tabs .ln{display:none}.tabs{padding-bottom:env(safe-area-inset-bottom);height:calc(60px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.bell{padding:0 8px;min-height:32px}}.tabs .sh2{display:none}@media(max-width:760px){.tabs .sh2{display:inline}}
 </style>
 <header class="hd"><div class="wrap"><a class="lg" href="#today" aria-label="ACTION U 仕事スペース"><b>ACTION U</b><span>仕事スペース</span></a>
-<nav class="tabs" aria-label="画面"><a href="#today">今日</a><a href="#talk">トーク<i id="bdt" hidden></i></a><a href="#inbox"><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><a href="#sites">数字</a><a href="#tasks">タスク</a><a href="#plan">計画</a><a href="#inv">書類</a><a href="#setup" class="pc">設定</a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
+<nav class="tabs" aria-label="画面"><a href="#today">今日</a><a href="#talk">トーク<i id="bdt" hidden></i></a><a href="#inbox"><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><a href="#sites">数字</a><a href="#tasks">タスク</a><a href="#plan">計画</a><a href="#inv" class="pc">書類</a><a href="#setup" class="pc">設定</a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
 </div></header>
 <main>
 
