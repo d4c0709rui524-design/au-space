@@ -10,7 +10,7 @@
   const $ = i => document.getElementById(i);
   const low = s => String(s || '').trim().toLowerCase();
   const ROOT = 'aus/ws/';
-  const map = p => p === 'members' || p.startsWith('members/') ? 'ausMembers' + p.slice(7) : ROOT + p;
+  const map = p => p.startsWith('priv/') ? 'ausPriv/' + (me && me.uid) + '/' + p.slice(5) : p === 'members' || p.startsWith('members/') ? 'ausMembers' + p.slice(7) : ROOT + p;
   let me = null, member = null, ready, ok;
   ready = new Promise(r => { ok = r; });
 

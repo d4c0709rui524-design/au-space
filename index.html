@@ -124,7 +124,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 </style>
 <section class="v" id="v-tasks" hidden><div class="wrap"><div class="sh"><div><h1>タスク</h1><p class="en">Tasks</p></div></div><details class="fd" id="tkA" style="margin:0 0 20px"><summary class="b k">タスクを追加</summary><form class="nt" id="nt"><label>やること<input id="tkT" required maxlength="120"></label><label>どこの<select id="tkS"></select></label><label>担当<select id="tkW"></select></label><label>期限<input id="tkD" type="date"></label><label>急ぎ具合<select id="tkP"></select></label><button class="b k">追加</button></form></details><div id="tl"></div></div></section>
 <section class="v" id="v-mini" hidden><div class="mn"><div class="mnA"><div class="mnc" id="mnC"></div><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
-<div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol></div><div class="mnB"><h2 class="mn2">やること</h2><div id="mnP"></div><h2 class="mn2 mnx2">試験・締切</h2><div id="mnX"></div><p class="mu mnu" id="mnU"></p></div></div></section>
+<div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol></div><div class="mnB"><div class="mcd"><h2 class="mn2">やること<small id="mnPn"></small></h2><div id="mnP"></div></div><div class="mcd"><h2 class="mn2">試験・締切<small id="mnXn"></small></h2><div id="mnY"></div><div id="mnX"></div></div><div class="mcd" id="mcM" hidden><h2 class="mn2">返信が必要<small id="mnMn"></small></h2><div id="mnM"></div></div><div class="mcd" id="mcL" hidden><h2 class="mn2">LETUS 課題<small id="mnLn"></small></h2><div id="mnLe"></div></div></div><p class="mu mnu" id="mnU"></p></div></section>
 <section class="v" id="v-plan" hidden><div class="wrap"><div class="sh"><div><h1>計画</h1><p class="en">Plan</p></div></div>
 <div class="corp" id="corp"><h3>会社にする計画</h3><p class="mu">ACTION U はまだ株式会社ではありません。いつ株式会社にするか、株式をどう分けるかを、ここで決めて残します。決まったことは、税理士・司法書士に確かめてから登記してください。</p>
 <form id="cpF" style="display:grid;gap:12px"><div class="g3"><label>株式会社にする予定（月）<input id="cpW" type="month"></label><label>資本金の予定（円）<input id="cpC" type="number" min="0" step="1"></label><label>決まり具合<select id="cpS"><option value="0">話し合い中</option><option value="1">決まった</option><option value="2">登記した</option></select></label></div>
@@ -201,7 +201,7 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 <dialog id="dn"><form method="dialog" id="fn"><h2 id="dnH">数字を入れる</h2><label>日付<input id="nD" type="date" required></label><label><span id="nL">閲覧数</span><input id="nV" type="number" min="0" inputmode="numeric"></label><label id="nTl">登録者の合計<input id="nT" type="number" min="0" inputmode="numeric"></label><div class="ac"><button class="b k" value="ok">保存</button><button class="b s" type="button" data-x>やめる</button></div></form></dialog>
 <div id="tip" hidden></div>
 
-<script src="au-fb.js?v=20261222a"></script>
+<script src="au-fb.js?v=20261222b"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -692,7 +692,7 @@ function mini(){if(!document.body.classList.contains('mini'))return;const me=who
  const d=new Date();$('mnD').textContent=`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;$('mnW').textContent=(ROLE[me]?.r||'')+' '+me;
  const S1=wkPlan(P,me);$('mnS').textContent=`若狭：${me}、今日は${S1.length}つ。上からやれ。`;$('mnL').innerHTML=S1.map(x=>`<li${x.u?' class="u"':''}>${esc(x.t)}</li>`).join('');
  $('mnP').innerHTML=P.slice(0,10).map(x=>`<div class="mi${x.lv===1?' u':''}"><b>${esc(x.h)}</b><span class="mu">${esc(x.why||'')}</span><div class="ac">${x.k.startsWith('t-')&&x.act?x.act:`<a class="b s" href="/#${x.k.startsWith('q-')?'inbox':x.k.startsWith('m-')?'talk':'today'}" target="_blank" rel="noopener">開く</a>`}</div></div>`).join('')||'<p class="mu">今のところ、やることはありません。</p>';
- $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';if($('mnC'))$('mnC').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件';exUI()}
+ $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';if($('mnC'))$('mnC').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件';exUI();pvUI()}
 
 /* ---------- 試験・締切（壁紙・ミニ画面） ---------- */
 const EXM=[
@@ -708,10 +708,19 @@ const EXM=[
 function exDays(d){const a=new Date(d+'T00:00:00+09:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)}
 function exUI(){const el=$('mnX');if(!el)return;const L=EXM.map(x=>({...x,n:exDays(x.d)})).filter(x=>x.n>=0).slice(0,6);
  el.innerHTML=L.map(x=>{const d=new Date(x.d+'T00:00:00+09:00');return `<div class="mi${x.n<=7?' u':''}"><b>${x.n===0?'今日':'あと'+x.n+'日'}　${esc(x.t)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${x.k==='apply'?'・申込':''}</span>${x.url?`<div class="ac"><a class="b s" href="${x.url}" target="_blank" rel="noopener">公式を開く</a></div>`:''}</div>`}).join('')||'<p class="mu">近い試験はありません。</p>';
- const T=EXM.find(x=>x.sub&&exDays(x.d)>=0);if(T&&exDays(T.d)<=21){const n=exDays(T.d),sb=T.sub[new Date().getDate()%T.sub.length];const li=document.createElement('li');li.className=n<=7?'u':'';li.textContent=`テストまであと${n}日。今日の勉強は「${sb}」。過去問か演習を1時間、解けなかった問題だけノートに残せ。【60分】`;$('mnL').appendChild(li);$('mnS').textContent=$('mnS').textContent.replace(/今日は(\d+)つ/,(m,a)=>'今日は'+(+a+1)+'つ')}}
+ const T=EXM.find(x=>x.sub&&exDays(x.d)>=0),Y=$('mnY');if(Y){if(T&&exDays(T.d)<=21){const n=exDays(T.d),sb=T.sub[new Date().getDate()%T.sub.length];Y.innerHTML=`<div class="mst"><span>今日の勉強</span><b>${esc(sb)}　60分</b><em>テストまであと${n}日</em></div>`}else Y.innerHTML=''}
+ if($('mnXn'))$('mnXn').textContent=L.length+'件';if($('mnPn'))$('mnPn').textContent=$('mnP').querySelectorAll('.mi').length+'件'}
+
+/* ---------- 個人フィード（小西だけ）：返信が必要なメール・LETUS ---------- */
+let PV={mail:null,letus:null};window.auPV=(m,l)=>{PV.mail=m;PV.letus=l;pvUI()};
+function pvBoot(){if(!own)return;['mail','letus'].forEach(k=>db.doc('priv/feed/'+k).onSnapshot(s=>{const d=s.data();try{PV[k]=d?{L:JSON.parse(d.text||'[]'),at:d.at}:{L:[],at:0,none:1}}catch(e){PV[k]={L:[],at:0}}pvUI()},()=>{}))}
+const agoP=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?m+'分前':m<1440?Math.round(m/60)+'時間前':Math.round(m/1440)+'日前'};
+function pvUI(){const M=PV.mail,L=PV.letus;
+ if($('mcM')){$('mcM').hidden=!M;if(M){$('mnMn').textContent=M.none?'':M.L.length+'件';$('mnM').innerHTML=M.none?'<p class="mu">まだつながっていません。</p>':M.L.map(x=>`<div class="mi${x.u?' u2':''}"><b>${esc(x.s)}</b><span class="mu">${esc(x.f)}・${agoP(x.at)}</span><div class="ac"><a class="b s" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id)}" target="_blank" rel="noopener">開く</a></div></div>`).join('')||'<p class="mu">返信が必要なメールはありません。</p>'}}
+ if($('mcL')){$('mcL').hidden=!L;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
- sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
+ pvBoot();sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
 /* ===== ここまで ===== */
 
 bellUI();fold();go();draw();
@@ -739,17 +748,19 @@ boot();
 body.mini .hd,body.mini .tabs,body.mini footer,body.mini .tst{display:none!important}body.mini{background:var(--bg)}
 .mnc{display:none}
 body.wall{background:#0b0b0b;color:#f4f1ea;--bg:#0b0b0b;--ink:#f4f1ea;--line:#333;--mute:#9a968e;--soft:#161616;overflow:hidden}
-body.wall .mn{max-width:none;min-height:100vh;box-sizing:border-box;padding:7vh 6vw 6vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:6vw;align-items:start}
-body.wall .mnA,body.wall .mnB{display:grid;gap:12px;align-content:start}
-body.wall .mnc{display:block;font:900 clamp(64px,9vw,150px)/1 Archivo,sans-serif;letter-spacing:-.02em}
-body.wall .mnh b{font-size:clamp(22px,2vw,34px)}body.wall .mnh span{font-size:18px}body.wall .mnh a{display:none}
-body.wall .mnt{border-left-width:10px;padding:10px 0 10px 18px;margin-top:3vh}body.wall .mnt p{font-size:clamp(22px,2.2vw,36px)}
-body.wall .wkl{font-size:clamp(16px,1.3vw,21px)!important;line-height:1.65}body.wall .wkl li{margin-bottom:6px}body.wall .wkl li.u{color:#ff5a4a}
-body.wall .mn2{font-size:22px;border-top-color:#f4f1ea;margin-top:2vh}
-body.wall .mi{padding:10px 0}body.wall .mi b{font-size:clamp(16px,1.2vw,20px)}body.wall .mi .mu{font-size:14px}
-body.wall .mi .ac .b{background:transparent;color:#f4f1ea;border-color:#f4f1ea}body.wall .mnu{text-align:left;margin-top:2vh}
-body.wall .mi .ac{display:none}body.wall #mnP .mi:nth-child(n+5),body.wall #mnX .mi:nth-child(n+6){display:none}
-@media(max-width:900px){body.wall .mn{grid-template-columns:1fr}}
+body.wall .mn{max-width:none;min-height:100vh;box-sizing:border-box;padding:6vh 5vw 5vh;display:grid;grid-template-rows:auto 1fr auto;gap:4vh}
+body.wall .mnA{display:flex;align-items:flex-end;gap:2.5vw;flex-wrap:wrap}body.wall .mnt,body.wall .wkl{display:none}
+body.wall .mnc{display:block;font:900 clamp(64px,8vw,140px)/.9 Archivo,sans-serif;letter-spacing:-.02em}
+body.wall .mnh{flex-direction:column;align-items:flex-start;gap:4px}body.wall .mnh b{font-size:clamp(22px,2vw,34px)}body.wall .mnh span{font-size:17px}body.wall .mnh a{display:none}
+body.wall .mnB{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:2.5vw;align-items:start}
+body.wall .mcd{background:rgba(255,255,255,.04);border:1px solid #2a2a2a;border-top:4px solid #f4f1ea;padding:18px 22px 8px}
+body.wall .mn2{display:flex;justify-content:space-between;align-items:baseline;font-size:22px;margin:0 0 6px;border:0;padding:0}body.wall .mn2 small{font-size:14px;color:#9a968e;font-weight:500}
+body.wall .mi{padding:11px 0;border-bottom-color:#262626}body.wall .mi:last-child{border-bottom:0}body.wall .mi b{font-size:clamp(16px,1.15vw,20px);line-height:1.45}body.wall .mi .mu{font-size:14px}body.wall .mi.u b::before{color:#ff5a4a}
+body.wall .mi .ac{display:none}body.wall #mnP .mi:nth-child(n+6),body.wall #mnX .mi:nth-child(n+6){display:none}
+body.wall .mst{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:baseline;background:#f4f1ea;color:#0b0b0b;padding:12px 16px;margin:6px 0 8px}body.wall .mst span{font-size:13px;font-weight:700}body.wall .mst b{font-size:clamp(18px,1.4vw,24px)}body.wall .mst em{grid-column:2;font-style:normal;font-size:13px}
+body.wall .mnu{text-align:right;margin:0}body.wall .mi.u2 b::before{content:"● ";color:#5aa9ff}.mi.u2 b::before{content:"● ";color:#2f7de1}
+.mst{display:flex;gap:8px;flex-wrap:wrap;border-left:6px solid var(--ink);padding:6px 10px;margin:6px 0}.mst em{font-style:normal;color:var(--mute)}
+@media(max-width:900px){body.wall .mn{padding:4vh 5vw}}
 
 .mn{padding:14px 16px 24px;max-width:520px;margin:0 auto;display:grid;gap:10px}.mnh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.mnh b{font:900 20px Archivo,sans-serif}.mnh a{margin-left:auto;font-size:13px}
 .mnt{display:flex;gap:10px;align-items:flex-start;border-left:6px solid var(--red);padding:6px 0 6px 10px;border-radius:0}.mnt p{margin:0;font-weight:700;line-height:1.5}.mn .wkl{font-size:14px;margin:0}.mn2{font-size:16px;margin:10px 0 0;border-top:1px solid var(--ink);padding-top:10px}
