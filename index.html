@@ -123,8 +123,8 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 @media(max-width:760px){.nt{grid-template-columns:repeat(2,minmax(0,1fr))}.nt>:first-child,.nt>button{grid-column:1/-1}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{grid-template-columns:120px minmax(0,1fr) 30px}}
 </style>
 <section class="v" id="v-tasks" hidden><div class="wrap"><div class="sh"><div><h1>タスク</h1><p class="en">Tasks</p></div></div><details class="fd" id="tkA" style="margin:0 0 20px"><summary class="b k">タスクを追加</summary><form class="nt" id="nt"><label>やること<input id="tkT" required maxlength="120"></label><label>どこの<select id="tkS"></select></label><label>担当<select id="tkW"></select></label><label>期限<input id="tkD" type="date"></label><label>急ぎ具合<select id="tkP"></select></label><button class="b k">追加</button></form></details><div id="tl"></div></div></section>
-<section class="v" id="v-mini" hidden><div class="mn"><div class="mnc" id="mnC"></div><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
-<div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol><h2 class="mn2">やること</h2><div id="mnP"></div><p class="mu mnu" id="mnU"></p></div></section>
+<section class="v" id="v-mini" hidden><div class="mn"><div class="mnA"><div class="mnc" id="mnC"></div><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
+<div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol></div><div class="mnB"><h2 class="mn2">やること</h2><div id="mnP"></div><h2 class="mn2 mnx2">試験・締切</h2><div id="mnX"></div><p class="mu mnu" id="mnU"></p></div></div></section>
 <section class="v" id="v-plan" hidden><div class="wrap"><div class="sh"><div><h1>計画</h1><p class="en">Plan</p></div></div>
 <div class="corp" id="corp"><h3>会社にする計画</h3><p class="mu">ACTION U はまだ株式会社ではありません。いつ株式会社にするか、株式をどう分けるかを、ここで決めて残します。決まったことは、税理士・司法書士に確かめてから登記してください。</p>
 <form id="cpF" style="display:grid;gap:12px"><div class="g3"><label>株式会社にする予定（月）<input id="cpW" type="month"></label><label>資本金の予定（円）<input id="cpC" type="number" min="0" step="1"></label><label>決まり具合<select id="cpS"><option value="0">話し合い中</option><option value="1">決まった</option><option value="2">登記した</option></select></label></div>
@@ -692,7 +692,23 @@ function mini(){if(!document.body.classList.contains('mini'))return;const me=who
  const d=new Date();$('mnD').textContent=`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;$('mnW').textContent=(ROLE[me]?.r||'')+' '+me;
  const S1=wkPlan(P,me);$('mnS').textContent=`若狭：${me}、今日は${S1.length}つ。上からやれ。`;$('mnL').innerHTML=S1.map(x=>`<li${x.u?' class="u"':''}>${esc(x.t)}</li>`).join('');
  $('mnP').innerHTML=P.slice(0,10).map(x=>`<div class="mi${x.lv===1?' u':''}"><b>${esc(x.h)}</b><span class="mu">${esc(x.why||'')}</span><div class="ac">${x.k.startsWith('t-')&&x.act?x.act:`<a class="b s" href="/#${x.k.startsWith('q-')?'inbox':x.k.startsWith('m-')?'talk':'today'}" target="_blank" rel="noopener">開く</a>`}</div></div>`).join('')||'<p class="mu">今のところ、やることはありません。</p>';
- $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';if($('mnC'))$('mnC').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件'}
+ $('mnU').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新';if($('mnC'))$('mnC').textContent=d.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});document.title=(P.filter(x=>x.lv===1).length?'（緊急）':'')+'やること '+P.length+'件';exUI()}
+
+/* ---------- 試験・締切（壁紙・ミニ画面） ---------- */
+const EXM=[
+ {d:'2027-01-06',t:'学校のテスト（プログラミング・線形代数・微分積分）',k:'test',sub:['線形代数','微分積分','プログラミング']},
+ {d:'2027-01-07',t:'TOEIC 2/14(日) の申込締切 15:00',k:'apply',url:'https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html'},
+ {d:'2027-01-27',t:'TOEIC 3/6(土) の申込締切 15:00',k:'apply',url:'https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html'},
+ {d:'2027-02-03',t:'TOEIC 3/14(日) の申込締切 15:00',k:'apply',url:'https://www.iibc-global.org/toeic/test/lr/guide01/schedule.html'},
+ {d:'2027-02-14',t:'TOEIC 公開テスト',k:'test'},
+ {d:'2027-02-15',t:'中国語検定 第120回の申込締切（受付 1/15〜）',k:'apply',url:'https://www.chuken.gr.jp/'},
+ {d:'2027-03-06',t:'TOEIC 公開テスト',k:'test'},
+ {d:'2027-03-14',t:'TOEIC 公開テスト',k:'test'},
+ {d:'2027-03-28',t:'中国語検定 第120回',k:'test'}];
+function exDays(d){const a=new Date(d+'T00:00:00+09:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((a-n)/864e5)}
+function exUI(){const el=$('mnX');if(!el)return;const L=EXM.map(x=>({...x,n:exDays(x.d)})).filter(x=>x.n>=0).slice(0,6);
+ el.innerHTML=L.map(x=>{const d=new Date(x.d+'T00:00:00+09:00');return `<div class="mi${x.n<=7?' u':''}"><b>${x.n===0?'今日':'あと'+x.n+'日'}　${esc(x.t)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${x.k==='apply'?'・申込':''}</span>${x.url?`<div class="ac"><a class="b s" href="${x.url}" target="_blank" rel="noopener">公式を開く</a></div>`:''}</div>`}).join('')||'<p class="mu">近い試験はありません。</p>';
+ const T=EXM.find(x=>x.sub&&exDays(x.d)>=0);if(T&&exDays(T.d)<=21){const n=exDays(T.d),sb=T.sub[new Date().getDate()%T.sub.length];const li=document.createElement('li');li.className=n<=7?'u':'';li.textContent=`テストまであと${n}日。今日の勉強は「${sb}」。過去問か演習を1時間、解けなかった問題だけノートに残せ。【60分】`;$('mnL').appendChild(li);$('mnS').textContent=$('mnS').textContent.replace(/今日は(\d+)つ/,(m,a)=>'今日は'+(+a+1)+'つ')}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
  sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
@@ -723,15 +739,17 @@ boot();
 body.mini .hd,body.mini .tabs,body.mini footer,body.mini .tst{display:none!important}body.mini{background:var(--bg)}
 .mnc{display:none}
 body.wall{background:#0b0b0b;color:#f4f1ea;--bg:#0b0b0b;--ink:#f4f1ea;--line:#333;--mute:#9a968e;--soft:#161616;overflow:hidden}
-body.wall .mn{max-width:none;min-height:100vh;box-sizing:border-box;padding:7vh 6vw 6vh 6vw;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:6vw;align-content:start}
-body.wall .mnc{display:block;grid-column:1;font:900 clamp(64px,9vw,150px)/1 Archivo,sans-serif;letter-spacing:-.02em}
-body.wall .mnh{grid-column:1}body.wall .mnh b{font-size:clamp(22px,2vw,34px)}body.wall .mnh span{font-size:18px}body.wall .mnh a{display:none}
-body.wall .mnt{grid-column:1;border-left-width:10px;padding:10px 0 10px 18px;margin-top:3vh}body.wall .mnt p{font-size:clamp(22px,2.2vw,36px)}
-body.wall .wkl{grid-column:1;font-size:clamp(17px,1.4vw,22px)!important;line-height:1.7}body.wall .wkl li.u{color:#ff5a4a}
-body.wall .mn2{grid-column:2;grid-row:1;align-self:end;font-size:22px;border-top-color:#f4f1ea}
-body.wall #mnP{grid-column:2;grid-row:2/6;align-self:start}body.wall .mi{padding:14px 0}body.wall .mi b{font-size:clamp(17px,1.3vw,22px)}body.wall .mi .mu{font-size:15px}
-body.wall .mi .ac .b{background:transparent;color:#f4f1ea;border-color:#f4f1ea}body.wall .mnu{grid-column:1;align-self:end;text-align:left}
-@media(max-width:900px){body.wall .mn{grid-template-columns:1fr}body.wall .mn2,body.wall #mnP{grid-column:1;grid-row:auto}}
+body.wall .mn{max-width:none;min-height:100vh;box-sizing:border-box;padding:7vh 6vw 6vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:6vw;align-items:start}
+body.wall .mnA,body.wall .mnB{display:grid;gap:12px;align-content:start}
+body.wall .mnc{display:block;font:900 clamp(64px,9vw,150px)/1 Archivo,sans-serif;letter-spacing:-.02em}
+body.wall .mnh b{font-size:clamp(22px,2vw,34px)}body.wall .mnh span{font-size:18px}body.wall .mnh a{display:none}
+body.wall .mnt{border-left-width:10px;padding:10px 0 10px 18px;margin-top:3vh}body.wall .mnt p{font-size:clamp(22px,2.2vw,36px)}
+body.wall .wkl{font-size:clamp(16px,1.3vw,21px)!important;line-height:1.65}body.wall .wkl li{margin-bottom:6px}body.wall .wkl li.u{color:#ff5a4a}
+body.wall .mn2{font-size:22px;border-top-color:#f4f1ea;margin-top:2vh}
+body.wall .mi{padding:10px 0}body.wall .mi b{font-size:clamp(16px,1.2vw,20px)}body.wall .mi .mu{font-size:14px}
+body.wall .mi .ac .b{background:transparent;color:#f4f1ea;border-color:#f4f1ea}body.wall .mnu{text-align:left;margin-top:2vh}
+body.wall .mi .ac{display:none}body.wall #mnP .mi:nth-child(n+5),body.wall #mnX .mi:nth-child(n+6){display:none}
+@media(max-width:900px){body.wall .mn{grid-template-columns:1fr}}
 
 .mn{padding:14px 16px 24px;max-width:520px;margin:0 auto;display:grid;gap:10px}.mnh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.mnh b{font:900 20px Archivo,sans-serif}.mnh a{margin-left:auto;font-size:13px}
 .mnt{display:flex;gap:10px;align-items:flex-start;border-left:6px solid var(--red);padding:6px 0 6px 10px;border-radius:0}.mnt p{margin:0;font-weight:700;line-height:1.5}.mn .wkl{font-size:14px;margin:0}.mn2{font-size:16px;margin:10px 0 0;border-top:1px solid var(--ink);padding-top:10px}
