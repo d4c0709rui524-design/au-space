@@ -104,3 +104,4 @@
 （どうなっていれば完成か）
 ```
 - 予定の種類アイコン：`i/cal.webp`（ChatGPTで生成し、色と角を整えた横4×縦3の12個）。`tcal` の `ic`（0〜11、-1はなし、無ければ題名から自動）。並びと言葉は `CIC`。
+- **AIを開くボタンは `aiGoto`。** 文を入れた状態で、押した人自身の Claude（`claude.ai/new?q=`）か ChatGPT（`chatgpt.com/?hints=picture_v2&q=`、画像モード）を開く。だれかのアカウントや鍵を共有しない。ChatGPTの `hints` は公式の説明がない指定なので、動かなくなったらここを直す。画像の窓は `imOpen`、メッセージのClaudeは `mgAsk`（答えは `by:'Claude'`、`v` に聞いた人）。
