@@ -83,7 +83,7 @@ html body #v-today .rb{margin-bottom:1vh}
 @media(max-width:760px){.tabs .pc{display:none}.mb{display:block;margin-left:auto;padding:10px 4px}#rf{margin-left:0}.hd .wrap{height:56px;gap:12px}.tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;height:60px;background:var(--bg);border-top:1px solid var(--line);gap:0}.tabs a{flex:1;padding:0 2px;justify-content:center;font-size:13px;border-bottom:0;border-top:3px solid transparent;position:relative}.tabs i{position:absolute;top:3px;right:4%}.tabs a{font-size:12px;letter-spacing:-.02em}.tabs .ln{display:none}.tabs{padding-bottom:env(safe-area-inset-bottom);height:calc(60px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.bell{padding:0 8px;min-height:32px}}.tabs .sh2{display:none}@media(max-width:760px){.tabs .sh2{display:inline}}
 </style>
 <header class="hd"><div class="wrap"><span id="tmChip" class="tmchip" hidden></span><a class="lg" href="#today" aria-label="ACTION U 仕事スペース（押すと通知の一覧）" title="通知の一覧を開く"><b>ACTION U</b><span>仕事スペース</span></a>
-<nav class="tabs" aria-label="画面"><span class="ng">よく使う</span><a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>予定</span></a><a href="#tasks"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>タスク</span></a><a href="#inbox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><a href="#notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>ノート</span></a><span class="ng pc">ときどき</span><a href="#sites" class="pc"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数字</span></a><a href="#plan" class="pc"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span>計画</span></a><a href="#inv" class="pc"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span>書類</span></a><a href="#setup" class="pc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>設定</span></a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
+<nav class="tabs" aria-label="画面"><span class="ng">よく使う</span><a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>予定</span></a><a href="#tasks"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>タスク</span></a><a href="#inbox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><a href="#notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>ノート</span><i id="ntJ" hidden></i></a><span class="ng pc">ときどき</span><a href="#sites" class="pc"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数字</span></a><a href="#plan" class="pc"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span>計画</span></a><a href="#inv" class="pc"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span>書類</span></a><a href="#setup" class="pc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>設定</span></a></nav><button type="button" class="b s thB" id="thB"></button><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
 </div></header>
 <main>
 
@@ -171,11 +171,12 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 @media(max-width:760px){.cah h1{font-size:20px;min-width:110px}.cag .e{font-size:0;height:5px;border-left:0;background:var(--c,#77776f);border-radius:3px;padding:0}.cag .d .n{font-size:11px}.cal{max-height:38%}}
 </style>
 <section class="v" id="v-notes" hidden><div class="wrap"><div class="sh"><div><h1>ノート</h1><p class="en">Notes</p></div></div>
-<p class="mu ntI">書いたものは、メンバー全員が見て直せます。自動で保存されます。</p>
+<p class="mu ntI">思いついたことを書いて、下でどんどん話す場所です。メンバー全員が見られます。</p>
 <div class="ntG"><div class="ntL"><div class="ntH"><input id="ntQ" type="search" placeholder="ノートを探す" aria-label="ノートを探す"><button type="button" class="b k" id="ntN">新しいノート</button></div><div id="ntA"></div></div>
 <div class="ntE" id="ntE" hidden><div class="ntB"><button type="button" class="b s" id="ntX">‹ 一覧</button><span class="mu" id="ntZ" role="status"></span></div>
 <input id="ntT" maxlength="80" placeholder="題名" aria-label="題名"><textarea id="ntC" maxlength="20000" placeholder="ここに書く" aria-label="本文"></textarea>
-<div class="ntF"><label>どこの<select id="ntS"></select></label><button type="button" class="b s" id="ntP" aria-pressed="false">上に固定</button><button type="button" class="b s" id="ntD">消す</button></div></div>
+<div class="ntF"><label>どこの<select id="ntS"></select></label><button type="button" class="b s" id="ntP" aria-pressed="false">上に固定</button><button type="button" class="b s" id="ntD">消す</button></div>
+<div class="ntK"><div class="ntKh"><h2>話す</h2><button type="button" class="b s" id="ntG">Claudeと壁打ち</button></div><div id="ntM" role="log" aria-label="話した内容"></div><form id="ntW"><textarea id="ntI" rows="2" maxlength="4000" placeholder="思ったことを何でも。Claudeの答えを貼ってもOK" aria-label="話す内容"></textarea><button class="b k" id="ntU">送る</button></form></div></div>
 <p class="ntO mu" id="ntO">左の一覧から選ぶか、「新しいノート」を押してください。</p></div></div></section>
 <dialog id="enD" aria-labelledby="enH"><h2 id="enH">関西ビジコンにエントリー</h2><div id="enB"></div></dialog>
 <section class="v" id="v-tasks" hidden><div class="wrap"><div class="sh"><div><h1>タスク</h1><p class="en">Tasks</p></div></div><details class="fd" id="tkA" style="margin:0 0 20px"><summary class="b k">タスクを追加</summary><form class="nt" id="nt"><label>やること<input id="tkT" required maxlength="120"></label><label>どこの<select id="tkS"></select></label><label>担当<select id="tkW"></select></label><label>期限<input id="tkD" type="date"></label><label>急ぎ具合<select id="tkP"></select></label><button class="b k">追加</button></form></details><div id="tl"></div></div></section>
@@ -959,7 +960,7 @@ function pvUI(){const M=PV.mail,L=PV.letus;try{const n=PV.ent?.L?.[0]?.n;if(n!=n
  if($('mcL')){$('mcL').hidden=!L||L.none;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
- pvBoot();sub('tcal',o=>TC=o);sub('notes',o=>{NT=o;ntUI()});sub('evp',o=>{EVP=o;evUI()});window.auTestEV=o=>{EVP=o;evUI()};sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
+ pvBoot();sub('tcal',o=>TC=o);sub('notes',o=>{NT=o;ntUI()});sub('ntc',o=>{NC=o;ntUI()});sub('evp',o=>{EVP=o;evUI()});window.auTestEV=o=>{EVP=o;evUI()};sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
 /* ===== ここまで ===== */
 
 
@@ -993,16 +994,24 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-ent]
  enOpen()});
 
 /* ===== ノート（メンバー全員で共有。保存先は notes） ===== */
-let NT={},ntCur='',ntAt=0,ntTm=0,ntDirty=false,ntRun=Promise.resolve(),ntArm=0;
+let NC={},NT={},ntCur='',ntAt=0,ntTm=0,ntDirty=false,ntRun=Promise.resolve(),ntArm=0;
 const ntMe=()=>who||(own?'小西':''),ntSt=t=>$('ntZ').textContent=t,ntSite=id=>S.find(x=>x.id===id)?.n||'';
 const ntDay=t=>{const d=new Date(t);return ymd(d)===ymd(new Date())?String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):md(ymd(d))};
+const ntLast=([id,x])=>Math.max(x.at||0,...ntCs(id).map(([,c])=>c.at));
 function ntFill(){const x=NT[ntCur]||{};$('ntT').value=x.t||'';$('ntC').value=x.b||'';$('ntS').value=x.s||'';ntAt=x.at||0;$('ntP').setAttribute('aria-pressed',String(!!x.pin));ntSt(x.at?`${x.ed||x.by||''}・${ntDay(x.at)}に保存`:'')}
-function ntUI(){if($('v-notes').hidden)return;
+const ntCs=id=>Object.entries(NC).filter(([,c])=>c.n===id).sort((a,b)=>a[1].at-b[1].at);
+/* 読んだ所（この端末だけで覚える） */
+const ntRd=()=>{try{return JSON.parse(localStorage.auNtR||'{}')}catch(e){return{}}},ntNew=id=>{const r=ntRd()[id]||0,me=ntMe(),x=NT[id]||{};return ntCs(id).filter(([,c])=>c.by!==me&&c.at>r).length+(!r&&x.by&&x.by!==me?1:0)};
+function ntSeen(id){const m=Math.max(NT[id]?.at||0,...ntCs(id).map(([,c])=>c.at));if(!m)return;const r=ntRd();if((r[id]||0)>=m)return;r[id]=m;try{localStorage.auNtR=JSON.stringify(r)}catch(e){}}
+function ntTalk(){const me=ntMe(),L=ntCs(ntCur),k=ntCur+L.map(x=>x[0]).join(),M=$('ntM');if(M.dataset.k===k)return;M.dataset.k=k;
+ M.innerHTML=L.map(([id,c])=>`<div class="ntMs${c.by===me?' my':''}"><small>${esc(c.by||'')}・${ntDay(c.at)}</small><p>${esc(c.t)}</p>${c.by===me?`<button type="button" class="ntMx" data-ntx="${esc(id)}">取り消す</button>`:''}</div>`).join('')||'<p class="mu">まだ誰も話していません。最初のひとことをどうぞ。</p>';M.scrollTop=M.scrollHeight}
+const ntAsk=()=>`ACTION U（学生チーム）のノートについて、壁打ち相手になってください。日本語で、短く話してください。まず質問を1つしてから、案を2〜3個出してください。\n\n【題名】${$('ntT').value||'題名なし'}${$('ntS').value?'\n【どこの】'+ntSite($('ntS').value):''}\n【ノート】\n${$('ntC').value||'（まだ空）'}${ntCs(ntCur).length?'\n\n【メンバーの話】\n'+ntCs(ntCur).slice(-30).map(([,c])=>c.by+'：'+c.t).join('\n'):''}`;
+function ntUI(){const nw=Object.keys(NT).filter(ntNew).length;$('ntJ').hidden=!nw;$('ntJ').textContent=nw||'';if($('v-notes').hidden)return;if(ntCur&&!document.hidden)ntSeen(ntCur);
  if(!$('ntS').options.length)$('ntS').innerHTML='<option value="">全体</option>'+S.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
- const q=$('ntQ').value.trim().toLowerCase(),A=Object.entries(NT).filter(([,x])=>!q||((x.t||'')+(x.b||'')+(x.by||'')+ntSite(x.s)).toLowerCase().includes(q)).sort((a,b)=>(b[1].pin?1:0)-(a[1].pin?1:0)||b[1].at-a[1].at);
- $('ntA').innerHTML=A.map(([id,x])=>`<button type="button" class="ntR" data-nt="${esc(id)}"${id===ntCur?' aria-current="true"':''}><b>${x.pin?'<em>固定</em>':''}${esc(x.t||'題名なし')}</b><span>${esc((x.b||'').replace(/\s+/g,' ').slice(0,60))}</span><small>${esc([x.ed||x.by,ntDay(x.at),ntSite(x.s)].filter(Boolean).join('・'))}</small></button>`).join('')||`<p class="mu">${q?'見つかりませんでした。':'まだノートはありません。'}</p>`;
+ const q=$('ntQ').value.trim().toLowerCase(),A=Object.entries(NT).filter(([,x])=>!q||((x.t||'')+(x.b||'')+(x.by||'')+ntSite(x.s)).toLowerCase().includes(q)).sort((a,b)=>(b[1].pin?1:0)-(a[1].pin?1:0)||ntLast(b)-ntLast(a));
+ $('ntA').innerHTML=A.map(([id,x])=>`<button type="button" class="ntR" data-nt="${esc(id)}"${id===ntCur?' aria-current="true"':''}><b>${x.pin?'<em>固定</em>':''}${esc(x.t||'題名なし')}</b><span>${esc((x.b||'').replace(/\s+/g,' ').slice(0,60))}</span><small>${ntNew(id)?'<em class="nw">新着</em>':''}${esc([x.ed||x.by,ntDay(ntLast([id,x])),ntCs(id).length?'話 '+ntCs(id).length:'',ntSite(x.s)].filter(Boolean).join('・'))}</small></button>`).join('')||`<p class="mu">${q?'見つかりませんでした。':'まだノートはありません。'}</p>`;
  if(ntCur&&!ntDirty&&(NT[ntCur]?.at||0)>ntAt&&!['ntT','ntC'].includes(document.activeElement?.id))ntFill();
- $('ntE').hidden=!ntCur;$('ntO').hidden=!!ntCur;$('v-notes').classList.toggle('op',!!ntCur)}
+ $('ntE').hidden=!ntCur;$('ntO').hidden=!!ntCur;$('v-notes').classList.toggle('op',!!ntCur);if(ntCur)ntTalk()}
 async function ntOpen(id){await ntSave();ntCur=id;ntArm=0;$('ntD').textContent='消す';if(id)ntFill();ntUI()}
 function ntTouch(){if(!ntCur)return;ntDirty=true;ntSt('入力中…');clearTimeout(ntTm);ntTm=setTimeout(ntSave,900)}
 function ntSave(){clearTimeout(ntTm);if(!ntDirty||!ntCur)return ntRun;
@@ -1020,7 +1029,13 @@ $('ntN').onclick=async()=>{await ntOpen(uid('n'));$('ntT').focus()};
 $('ntX').onclick=()=>ntOpen('');$('ntQ').oninput=()=>ntUI();$('ntT').oninput=$('ntC').oninput=$('ntS').onchange=ntTouch;
 $('ntP').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));ntTouch()};
 $('ntD').onclick=async e=>{const b=e.currentTarget;if(!ntArm){ntArm=1;b.textContent='もう一度押すと消えます';setTimeout(()=>{ntArm=0;b.textContent='消す'},4000);return}
- const id=ntCur;clearTimeout(ntTm);ntDirty=false;await ntRun;if(!NT[id]||await save(()=>db.doc('notes/'+id).delete())){const o={...NT};delete o[id];NT=o;say('消しました');ntOpen('')}};
+ const id=ntCur;clearTimeout(ntTm);ntDirty=false;await ntRun;if(!NT[id]||await save(async()=>{for(const[c]of ntCs(id))await db.doc('ntc/'+c).delete();await db.doc('notes/'+id).delete()})){const o={...NT};delete o[id];NT=o;say('消しました');ntOpen('')}};
+$('ntW').onsubmit=async e=>{e.preventDefault();const t=$('ntI').value.trim();if(!t||!ntCur)return;const b=$('ntU');b.disabled=true;
+ if(!NT[ntCur]&&!$('ntT').value.trim()&&!$('ntC').value){$('ntT').value=t.replace(/\s+/g,' ').slice(0,30);ntDirty=true}await ntSave();
+ if(await save(()=>db.doc('ntc/'+uid('c')).set({n:ntCur,t,by:ntMe(),at:Date.now()}))){$('ntI').value='';$('ntI').focus()}b.disabled=false};
+$('ntI').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();$('ntW').requestSubmit()}};
+$('ntM').onclick=e=>{const b=e.target.closest('[data-ntx]');if(b)save(()=>db.doc('ntc/'+b.dataset.ntx).delete())};
+$('ntG').onclick=()=>{const t=ntAsk();try{navigator.clipboard.writeText(t).catch(()=>{})}catch(e){}const q=encodeURIComponent(t);window.open('https://claude.ai/new'+(q.length<7000?'?q='+q:''),'_blank','noopener');say('ノートの中身をコピーしました。Claudeに入っていなければ貼ってください')};
 $('ntA').onclick=e=>{const b=e.target.closest('[data-nt]');if(b)ntOpen(b.dataset.nt)};
 addEventListener('beforeunload',e=>{if(ntDirty){ntSave();e.preventDefault()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ntSave()});
@@ -1035,7 +1050,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.
 setInterval(()=>{if(!document.querySelector('#dash .tclk.on'))try{dashUI()}catch(e){}},60000);
 
 /* 白・黒の切り替え */
-function thmUI(){const t=document.documentElement.dataset.theme||'dark';document.querySelectorAll('[data-thm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.thm===t)));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f6f3':'#0b0c0e'}
+function thmNow(){const t=document.documentElement.dataset.theme||'dark';return t==='auto'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):t}
+$('thB').onclick=()=>document.querySelector(`#v-setup [data-thm=${thmNow()==='light'?'dark':'light'}]`).click();
+function thmUI(){const t=document.documentElement.dataset.theme||'dark',w=thmNow()==='light';$('thB').textContent=w?'● 黒':'○ 白';$('thB').setAttribute('aria-label',w?'画面を黒にする':'画面を白にする');document.querySelectorAll('[data-thm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.thm===t)));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=w?'#f6f6f3':'#0b0c0e'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-thm]');if(!b)return;document.documentElement.dataset.theme=b.dataset.thm;try{localStorage.auTheme=b.dataset.thm}catch(x){}thmUI();say(b.dataset.thm==='light'?'白にしました':b.dataset.thm==='dark'?'黒にしました':'端末の設定に合わせます')});
 thmUI();
 
@@ -1455,6 +1472,12 @@ html[data-theme=dark] .corp,html[data-theme=dark] .v .card{box-shadow:none!impor
 .ent{color:var(--a-red)!important;font-weight:600!important}
 #v-sites .rb{background:var(--a-card)!important}
 /* ノートとエントリー */
+.thB{margin-left:auto;min-height:36px;padding:0 12px;font-size:13px}.thB+.bell{margin-left:-16px}
+.ntK{border-top:1px solid var(--a-sep);margin-top:6px;padding-top:14px;display:grid;gap:10px}.ntKh{display:flex;align-items:center;justify-content:space-between;gap:12px}.ntKh h2{font-size:18px;margin:0}
+#ntM{display:grid;gap:10px;max-height:44vh;overflow:auto}.ntMs{justify-self:start;max-width:86%}.ntMs.my{justify-self:end;text-align:right}.ntMs small{font-size:12px;color:var(--a-t1)}.ntMs p{margin:3px 0 0;padding:10px 14px;border-radius:16px;background:var(--a-card2);color:var(--a-t0);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;line-height:1.7}.ntMs.my p{background:#0066d6;color:#fff}
+.ntMx{border:0;background:none;color:var(--a-t1);font-size:12px;min-height:32px;padding:0 6px;cursor:pointer;text-decoration:underline}
+#ntW{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}#v-notes #ntI{resize:vertical;line-height:1.6}.ntR .nw{color:#fff;background:#d70015;border-radius:8px;padding:1px 6px}
+@media(max-width:760px){.thB+.bell{margin-left:-6px}.thB{min-height:44px}}@media(max-width:480px){.lg span{display:none}}
 .ntI{margin:0 0 16px}.ntG{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
 .ntH{display:grid;gap:8px;margin-bottom:12px}#ntA{display:grid;gap:8px}
 #v-notes input,#v-notes textarea,#v-notes select{font-size:16px;background:var(--a-card2);color:var(--a-t0);border:1px solid var(--a-sep);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
@@ -1462,11 +1485,11 @@ html[data-theme=dark] .corp,html[data-theme=dark] .v .card{box-shadow:none!impor
 .ntR b{font-size:16px}.ntR em{font-style:normal;font-size:12px;color:var(--a-blue);margin-right:6px}.ntR span,.ntR small{font-size:13px;color:var(--a-t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntR span:empty{display:none}.ntR[aria-current]{border-color:var(--a-blue)}
 .ntE{background:var(--a-card);border-radius:16px;padding:16px;display:grid;gap:10px}.ntE[hidden],.ntO[hidden]{display:none}
 .ntB{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}#ntX{display:none}
-#v-notes #ntT{font-size:20px;font-weight:700}#v-notes #ntC{min-height:46vh;line-height:1.8;resize:vertical}
+#v-notes #ntT{font-size:20px;font-weight:700}#v-notes #ntC{min-height:18vh;line-height:1.8;resize:vertical}
 .ntF{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.ntF label{display:grid;gap:4px;font-size:13px;flex:1 1 200px}
 .ntO{padding:40px 16px;text-align:center}
 #enD{border-radius:18px;border:0;background:var(--a-card);color:var(--a-t0)}#enD h2{margin:0 0 12px;font-size:22px}#enB{display:grid;gap:12px}#enB p,#enB ul{margin:0}.enU{padding-left:1.2em;line-height:1.8}.enD1{font-size:17px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.enD1 b{font-size:24px;color:var(--a-red);margin:0 3px}
-@media(max-width:760px){.ntG{grid-template-columns:minmax(0,1fr)}.op .ntL,.op .ntI,.ntO{display:none}#ntX{display:inline-flex}#v-notes #ntC{min-height:34vh}#v-notes{padding-bottom:96px}.ntF label{flex-basis:100%}}
+@media(max-width:760px){.ntG{grid-template-columns:minmax(0,1fr)}.op .ntL,.op .ntI,.ntO{display:none}#ntX{display:inline-flex}#v-notes #ntC{min-height:15vh}body:has(#v-notes.op:not([hidden])) #aiFab{display:none!important}#v-notes{padding-bottom:96px}.ntF label{flex-basis:100%}}
 #enB .b{border-radius:999px;min-height:48px}#enB .b.k{background:var(--a-blue);border-color:var(--a-blue);color:#fff}#enB .b.s{border-color:var(--a-sep);background:var(--a-card2);color:var(--a-t0)}
 </style>
 </body></html>

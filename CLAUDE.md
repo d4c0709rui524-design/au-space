@@ -39,7 +39,7 @@
 | `#cal` | 予定。自分だけの予定と、みんなに共有した予定 | `calUI` `calItems` |
 | `#tasks` | タスク | `tasks` `trow` |
 | `#inbox` | 各サイト・アプリへのお問い合わせ | `inbox` `allQ` |
-| `#notes` | ノート。メンバー全員で共有し、自動で保存される | `ntUI` `ntSave` |
+| `#notes` | ノート。全員で共有し、ノートごとに話せる。「Claudeと壁打ち」で中身を claude.ai に渡す | `ntUI` `ntSave` `ntTalk` `ntAsk` |
 | `#sites` | 閲覧数や登録者などの数字 | `detail` `stat` |
 | `#plan` | 長期計画、短期計画、会社にする計画（パソコンだけ） | `plan` `cpUI` |
 | `#inv` | 見積書・請求書・納品書・領収書（パソコンだけ） | `invList` `ivOpen` `ivPrint` |
@@ -54,7 +54,7 @@
   - ふつうのデータ → `aus/ws/...`
   - 本人だけのデータ（`priv/`） → `ausPriv/自分のID/...`
   - メンバー（`members`） → `ausMembers/...`
-- 主なデータ：`tasks` タスク、`inq` お問い合わせの対応状況、`metrics` 数字、`goals` `glog` 目標と記録、`plans` `steps` 計画、`inv` `invset` 書類、`corp` 会社にする計画、`tcal` 共有した予定、`evp` イベント提案、`notes` ノート、`settings` 設定。
+- 主なデータ：`tasks` タスク、`inq` お問い合わせの対応状況、`metrics` 数字、`goals` `glog` 目標と記録、`plans` `steps` 計画、`inv` `invset` 書類、`corp` 会社にする計画、`tcal` 共有した予定、`evp` イベント提案、`notes` ノート、`ntc` ノートで話した内容、`settings` 設定。
 - 外の数字やお問い合わせは、このリポジトリの外にある集計係（Google Apps Script）が集めて Firebase に入れる。
 
 ## 直す前に知っておくこと
