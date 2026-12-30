@@ -1,6 +1,6 @@
 # ACTION U 仕事スペース：Claude が最初に読む説明書
 
-このリポジトリは、ACTION U のメンバー5人が使う仕事用の画面（https://space.action-u.com ）のコードです。
+このリポジトリは、ACTION U のメンバー6人が使う仕事用の画面（https://space.action-u.com ）のコードです。
 メンバーが各自の Claude で、壁打ち（相談・アイデア出し）や修正をするときの共通の前提をここにまとめています。
 
 ## Claude へのお願い
@@ -47,7 +47,7 @@
 
 ## 仕組み
 
-- 役割：小西 CEO、林 COO、乾 CMO、若狭 CSO、大山 CSTO。ログインした人で見える内容が変わる（`ROLE` `RESP` `OWN` `isMine`）。
+- 役割：小西 CEO、林 COO、乾 CMO、若狭 CSO、大山 CSTO、梅谷 広報。ログインした人で見える内容が変わる（`ROLE` `RESP` `OWN` `isMine`）。
 - やることの順番は `prio()` が決める。1＝緊急、2＝早めに、3＝見ておく。
 - 画面側は `db.doc('tasks/...')` のように書く。`au-fb.js` が Firebase の実際の場所に置き換える。
   - ふつうのデータ → `aus/ws/...`
