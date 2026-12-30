@@ -1,1 +1,65 @@
-{"name":"ACTION U 仕事スペース","short_name":"仕事スペース","start_url":"/","display":"standalone","background_color":"#fafaf8","theme_color":"#0b0b0b","icons":[{"src":"i/icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "id": "/",
+ "name": "ACTION U 仕事スペース",
+ "short_name": "仕事スペース",
+ "description": "ACTION Uの予定・タスク・ノート・お問い合わせをまとめて見る",
+ "lang": "ja",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#000000",
+ "theme_color": "#0b0b0b",
+ "icons": [
+  {
+   "src": "i/icon-192.png?v=3",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "i/icon-512.png?v=3",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "i/icon-mask.png?v=3",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "ノート",
+   "url": "/#notes",
+   "icons": [
+    {
+     "src": "i/icon-192.png?v=3",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "予定",
+   "url": "/#cal",
+   "icons": [
+    {
+     "src": "i/icon-192.png?v=3",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "タスク",
+   "url": "/#tasks",
+   "icons": [
+    {
+     "src": "i/icon-192.png?v=3",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ]
+}

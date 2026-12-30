@@ -24,7 +24,7 @@
 |---|---|
 | `index.html` | 画面のほぼ全部（HTML・CSS・JavaScript、約1,400行） |
 | `au-fb.js` | ログイン、招待と承認、Firebase への保存と読み込み |
-| `sw.js` | 画面を閉じていても届く通知 |
+| `sw.js` | 画面を閉じていても届く通知と、電波がないときの案内 |
 | `manifest.json` / `manifest-mini.json` | スマホやパソコンにアプリとして入れるための設定 |
 | `i/` | アイコンと背景画像 |
 | `CNAME` | 独自ドメインの設定。**消さない** |
@@ -39,7 +39,8 @@
 | `#cal` | 予定。自分だけの予定と、みんなに共有した予定 | `calUI` `calItems` |
 | `#tasks` | タスク | `tasks` `trow` |
 | `#inbox` | 各サイト・アプリへのお問い合わせ | `inbox` `allQ` |
-| `#notes` | ノート。全員で共有し、ノートごとに話せる。「Claudeと壁打ち」で中身を claude.ai に渡す | `ntUI` `ntSave` `ntTalk` `ntAsk` |
+| `#notes` | ノート。全員で共有し、ノートごとに、メンバーとClaudeの答えを1つの会話に並べる。右下のClaudeが声をかけ、押した人の claude.ai に中身を渡す | `ntUI` `ntSave` `ntTalk` `clUI` `clAsk` |
+| `#ai` | AIスペース。欲しい機能を投げる所。「Claude Codeで作る」で指示文をコピーして開く | `wiUI` `wiP` |
 | `#sites` | 閲覧数や登録者などの数字 | `detail` `stat` |
 | `#plan` | 長期計画、短期計画、会社にする計画（パソコンだけ） | `plan` `cpUI` |
 | `#inv` | 見積書・請求書・納品書・領収書（パソコンだけ） | `invList` `ivOpen` `ivPrint` |
@@ -54,11 +55,14 @@
   - ふつうのデータ → `aus/ws/...`
   - 本人だけのデータ（`priv/`） → `ausPriv/自分のID/...`
   - メンバー（`members`） → `ausMembers/...`
-- 主なデータ：`tasks` タスク、`inq` お問い合わせの対応状況、`metrics` 数字、`goals` `glog` 目標と記録、`plans` `steps` 計画、`inv` `invset` 書類、`corp` 会社にする計画、`tcal` 共有した予定、`evp` イベント提案、`notes` ノート、`ntc` ノートで話した内容、`settings` 設定。
+- 主なデータ：`tasks` タスク、`inq` お問い合わせの対応状況、`metrics` 数字、`goals` `glog` 目標と記録、`plans` `steps` 計画、`inv` `invset` 書類、`corp` 会社にする計画、`tcal` 共有した予定、`evp` イベント提案、`notes` ノート、`ntc` ノートで話した内容、`wish` 欲しい機能、`brain` Claudeに学習させたノートの控え、`settings` 設定。
 - 外の数字やお問い合わせは、このリポジトリの外にある集計係（Google Apps Script）が集めて Firebase に入れる。
 
 ## 直す前に知っておくこと
 
+- **自分／組織の切り替え**は `MD`（`me` か `org`）。出すものを変えるだけで、データの置き場所は同じ。「自分」のタスクやノートも、ほかのメンバーは「組織」で見られる。本人だけの置き場所（`priv/`）は、今のFirebaseのルールでは通知の登録しか書き込めない。
+- **ノートのClaude**は、この画面の中では考えていない。声かけは `clNudge()` の決まった条件で、答えるのは押した人の claude.ai。「学習」は `brain/` に控えを残し、次に聞くときの文に入れること。APIの鍵はこのリポジトリに書かない。
+- **Webサイトとアプリは同じもの。** アプリはホーム画面やDockに入れる形（PWA）で、ストアには出していない。直すとどちらも同時に新しくなる。入れ方の案内は `apOpen()`、アプリの設定は `manifest.json`。
 - **関西ビジコンのエントリー**は `enOpen()` が案内を出し、Googleフォーム（`ENF`）を別のタブで開く。フォームは1人1回・ログインが必要なので、画面に埋め込まない。締切（`DEAD`）を過ぎるとホームのボタンは消える。
 - **見た目の指定は何層にも重なっている。** 後ろの「Apple風」の指定が `!important` で前の指定を上書きしている。色が変わらないときは、`index.html` の後半を先に見る。
 - **チャット機能は廃止済み。** `talk` `openCh` `subM` などは先頭の `return` で止めてある。復活させない。
