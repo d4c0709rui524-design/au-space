@@ -83,7 +83,7 @@ html body #v-today .rb{margin-bottom:1vh}
 @media(max-width:760px){.tabs .pc{display:none}.mb{display:block;margin-left:auto;padding:10px 4px}#rf{margin-left:0}.hd .wrap{height:56px;gap:12px}.tabs{position:fixed;z-index:6;left:0;right:0;bottom:0;height:60px;background:var(--bg);border-top:1px solid var(--line);gap:0}.tabs a{flex:1;padding:0 2px;justify-content:center;font-size:13px;border-bottom:0;border-top:3px solid transparent;position:relative}.tabs i{position:absolute;top:3px;right:4%}.tabs a{font-size:12px;letter-spacing:-.02em}.tabs .ln{display:none}.tabs{padding-bottom:env(safe-area-inset-bottom);height:calc(60px + env(safe-area-inset-bottom))}footer{padding-bottom:calc(60px + env(safe-area-inset-bottom))}.bell{padding:0 8px;min-height:32px}}.tabs .sh2{display:none}@media(max-width:760px){.tabs .sh2{display:inline}}
 </style>
 <header class="hd"><div class="wrap"><span id="tmChip" class="tmchip" hidden></span><a class="lg" href="#today" aria-label="ACTION U 仕事スペース（押すと通知の一覧）" title="通知の一覧を開く"><b>ACTION U</b><span>仕事スペース</span></a>
-<nav class="tabs" aria-label="画面"><span class="ng">よく使う</span><a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>予定</span></a><a href="#tasks"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>タスク</span></a><a href="#inbox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><span class="ng pc">ときどき</span><a href="#sites" class="pc"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数字</span></a><a href="#plan" class="pc"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span>計画</span></a><a href="#inv" class="pc"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span>書類</span></a><a href="#setup" class="pc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>設定</span></a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
+<nav class="tabs" aria-label="画面"><span class="ng">よく使う</span><a href="#today"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>予定</span></a><a href="#tasks"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span>タスク</span></a><a href="#inbox"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><span class="ln">お問い合わせ</span><span class="sh2">問合せ</span><i id="bdg" hidden></i></a><a href="#notes"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span>ノート</span></a><span class="ng pc">ときどき</span><a href="#sites" class="pc"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>数字</span></a><a href="#plan" class="pc"><svg viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><span>計画</span></a><a href="#inv" class="pc"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><span>書類</span></a><a href="#setup" class="pc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>設定</span></a></nav><button class="b s bell" id="bell" aria-pressed="false">通知</button><a href="#setup" class="mb mu">設定</a>
 </div></header>
 <main>
 
@@ -170,6 +170,14 @@ pre{background:var(--soft);padding:14px;overflow:auto;max-height:220px;font-size
 .c-lb{--c:#28cbef}.c-tm{--c:#1fa463}.cal .r{grid-template-columns:58px minmax(0,1fr) auto;align-items:center}.cal .csh{min-height:34px;font-size:12px;padding:0 10px;white-space:nowrap}.c-ex{--c:#ff7a00}.c-le{--c:#ff7a00}.c-tk{--c:#e60012}
 @media(max-width:760px){.cah h1{font-size:20px;min-width:110px}.cag .e{font-size:0;height:5px;border-left:0;background:var(--c,#77776f);border-radius:3px;padding:0}.cag .d .n{font-size:11px}.cal{max-height:38%}}
 </style>
+<section class="v" id="v-notes" hidden><div class="wrap"><div class="sh"><div><h1>ノート</h1><p class="en">Notes</p></div></div>
+<p class="mu ntI">書いたものは、メンバー全員が見て直せます。自動で保存されます。</p>
+<div class="ntG"><div class="ntL"><div class="ntH"><input id="ntQ" type="search" placeholder="ノートを探す" aria-label="ノートを探す"><button type="button" class="b k" id="ntN">新しいノート</button></div><div id="ntA"></div></div>
+<div class="ntE" id="ntE" hidden><div class="ntB"><button type="button" class="b s" id="ntX">‹ 一覧</button><span class="mu" id="ntZ" role="status"></span></div>
+<input id="ntT" maxlength="80" placeholder="題名" aria-label="題名"><textarea id="ntC" maxlength="20000" placeholder="ここに書く" aria-label="本文"></textarea>
+<div class="ntF"><label>どこの<select id="ntS"></select></label><button type="button" class="b s" id="ntP" aria-pressed="false">上に固定</button><button type="button" class="b s" id="ntD">消す</button></div></div>
+<p class="ntO mu" id="ntO">左の一覧から選ぶか、「新しいノート」を押してください。</p></div></div></section>
+<dialog id="enD" aria-labelledby="enH"><h2 id="enH">関西ビジコンにエントリー</h2><div id="enB"></div></dialog>
 <section class="v" id="v-tasks" hidden><div class="wrap"><div class="sh"><div><h1>タスク</h1><p class="en">Tasks</p></div></div><details class="fd" id="tkA" style="margin:0 0 20px"><summary class="b k">タスクを追加</summary><form class="nt" id="nt"><label>やること<input id="tkT" required maxlength="120"></label><label>どこの<select id="tkS"></select></label><label>担当<select id="tkW"></select></label><label>期限<input id="tkD" type="date"></label><label>急ぎ具合<select id="tkP"></select></label><button class="b k">追加</button></form></details><div id="tl"></div></div></section>
 <section class="v" id="v-mini" hidden><div class="mn"><div class="mnA"><div class="mnc" id="mnC"></div><div class="mnh"><b id="mnD"></b><span id="mnW" class="mu"></span><a href="#today" target="_blank" class="mu">全部を開く</a></div>
 <div class="mnt"><p id="mnS"></p></div><ol class="wkl" id="mnL"></ol></div><div class="mnB"><div class="mcd"><h2 class="mn2">やること<small id="mnPn"></small></h2><div id="mnP"></div></div><div class="mcd" id="mcX"><h2 class="mn2">試験・締切<small id="mnXn"></small></h2><div id="mnY"></div><div id="mnX"></div></div><div class="mcd" id="mcM" hidden><h2 class="mn2">返信が必要<small id="mnMn"></small></h2><div id="mnM"></div></div><div class="mcd" id="mcL" hidden><h2 class="mn2">LETUS 課題<small id="mnLn"></small></h2><div id="mnLe"></div></div></div><p class="mu mnu" id="mnU"></p></div></section>
@@ -320,7 +328,7 @@ function lanes(){const lane=s=>{const st=stat(s.id),q=allQ().filter(x=>x.site===
 function prio(){const L=[];
  for(const q of allQ())if(q.st<2){const n=dayN(q.d);L.push({k:'q-'+q.id,lv:qLv(q),w:n+(q.st?0:50),site:q.site,h:`${q.name||'名前なし'}さんに${q.st?'対応中':'返信する'}`,why:n>=1?n+(q.st?'日前のお問い合わせ':'日返信なし'):'今日届いたお問い合わせ',sub:q.text,who:q.who,o:q,snd:{k:'q',id:q.id},act:`<button class="b k" data-goq="${esc(q.id)}">開く</button>`})}
  for(const t of tl())if(!t.done){const n=t.due?left(t.due):null;L.push({k:'t-'+t.id,lv:tLv(t),w:n==null?0:40-n,site:t.site,h:t.t,why:n==null?'期限なし':n<0?`期限を${-n}日過ぎています`:n===0?'今日が期限':`あと${n}日（${md(t.due)}）`,who:t.who,o:t,snd:{k:'t',id:t.id},act:`<button class="b s" data-tdn="${esc(t.id)}">完了</button>`})}
- const r=left(DEAD),en=entries??M.ksbc?.entries;if(r>=0&&r<=14)L.push({k:'dead',lv:r<=3?1:2,w:45-r,site:'ksbc',h:'KSBCの応募締切が近づいています',why:r?`あと${r}日（${md(DEAD)}）`:'今日が締切',sub:en==null?'':`エントリー回答は${en}件です。`,act:'<button class="b s" data-site="ksbc">数字を見る</button>'});
+ const r=left(DEAD),en=entries??M.ksbc?.entries;if(r>=0&&r<=14)L.push({k:'dead',lv:r<=3?1:2,w:45-r,site:'ksbc',h:'KSBCの応募締切が近づいています',why:r?`あと${r}日（${md(DEAD)}）`:'今日が締切',sub:en==null?'':`エントリー回答は${en}件です。`,act:'<button class="b k" data-ent>エントリーの案内</button><button class="b s" data-site="ksbc">数字を見る</button>'});
  for(const s of S){const x=stat(s.id);if(!x||!x.full||x.b<20)continue;const c=Math.round((x.a-x.b)/x.b*100);if(c<=-40)L.push({k:'dn-'+s.id+x.end,lv:2,w:20,site:s.id,h:`${s.n}の${s.m}が減っています`,why:`前の7日より ${c}%`,sub:`${fmt(x.b)} → ${fmt(x.a)}`,act:`<button class="b s" data-site="${s.id}">数字を見る</button>`});else if(c>=30)L.push({k:'up-'+s.id+x.end.slice(0,7),lv:3,w:10,site:s.id,h:`${s.n}の${s.m}が増えています`,why:`前の7日より +${c}%`,sub:`${fmt(x.b)} → ${fmt(x.a)}`,act:`<button class="b s" data-site="${s.id}">数字を見る</button>`})}
  if(dbOK){const go='<a class="b s" href="#setup">設定する</a>';if(!gid(C.au)&&!gid(C.inq))L.push({k:'s-au',lv:2,w:5,site:'actionu',h:'ACTION Uの相談フォームをつなぐ',why:'相談が来ても、ここには出ません',sub:'今はGmailの通知だけで届きます。',act:go});
  if(!gid(C.day))L.push({k:'s-day',lv:3,w:5,site:'',h:'アプリとHPの数字を自動でつなぐ',why:'VAVEL・Kiite・神楽坂・ACTION Uは、まだ自動で入っていません',act:go})}
@@ -361,7 +369,7 @@ function detail(){const O=dOpen('#sf'),fd=(k,n,h)=>`<details class="fd" data-dk=
  h=(st?`<div class="kp"><div><span class="n">${fmt(st.a)}</span>${s.m}・7日間</div><div><span class="n">${fmt(sum('v'))}</span>${s.m}・30日分</div>${tot!=null?`<div><span class="n">${fmt(tot)}</span>${s.tl||'登録者'}</div>`:''}<div><span class="n">${allQ().filter(q=>q.site===cur).length}</span>お問い合わせ</div></div>`:`<p style="padding:4px 0 20px">${busy?'読み込み中です。':'まだ数字がありません。'}</p>`)+
  `<div class="ac" style="margin-bottom:20px">${/^https:\/\//.test(adm||'')?`<a class="b k" href="${esc(adm)}" target="_blank" rel="noopener">${s.wix?'Wixの解析を開く':(/^vavel/.test(cur)?'VAVEL ':'')+'管理画面を開く'}</a>`:''}<a class="b" href="${s.u}" target="_blank" rel="noopener">${s.ul}</a></div>`+
  (st?fd('g','グラフ',`<div class="bars big">${bars(st,60,s.m)}</div>${axis(st,60)}`):'')+
- (cur==='ksbc'&&chan?fd('c','エントリーのきっかけ',chan.map(([k,v])=>`<div class="ch"><span>${esc(k)}</span><i style="width:${v/chan[0][1]*100}%"></i><span class="n">${v}</span></div>`).join('')):'')+
+ (cur==='ksbc'?'<button class="b k" data-ent style="margin:12px 0">エントリーの案内</button>':'')+(cur==='ksbc'&&chan?fd('c','エントリーのきっかけ',chan.map(([k,v])=>`<div class="ch"><span>${esc(k)}</span><i style="width:${v/chan[0][1]*100}%"></i><span class="n">${v}</span></div>`).join('')):'')+
  (st?fd('t','日ごとの数字',`<table><thead><tr><th>日付</th><th>${s.m}</th>${has('u')?'<th>人</th>':''}</tr></thead><tbody>${[...st.k].reverse().slice(0,60).map(d=>`<tr><td>${d.replace(/-/g,'/')}</td><td>${fmt(st.D[d].v)}</td>${has('u')?`<td>${st.D[d].u??''}</td>`:''}</tr>`).join('')}</tbody></table>`):'')+
  (cur!=='ksbc'?fd('n','手で数字を入れる',`<button class="b" data-num="${cur}">数字を入れる</button>`):'')}
  return`<div class="rb"><button class="rw" data-sx="${s.id}" aria-expanded="${o}"><b>${icon(s)}${esc(s.n)}</b><span class="rs">${s.id==='ksbc'&&entN()!=null?'<em class="ent">エントリー '+esc(String(entN()).replace('件','人'))+' / 目標40人</em>　':''}${st?fmt(st.a):'–'}</span><i aria-hidden="true"></i></button>${o?`<div class="pn">${h}</div>`:''}</div>`}).join('')}
@@ -419,7 +427,7 @@ async function keep(){if(!db||!dbOK)return;for(const id of Object.keys(live)){co
 
 /* 役割：前に出すもの・見る範囲 */
 const OWN={vavelapp:'大山',kiite:'若狭',vavelweb:'乾',kagura:'乾',actionu:'林',ksbc:'小西'};
-const ROLE={小西:{r:'CEO',d:'全体と最終判断',o:['prio','sG','sA','sH','sR'],k:['ent','reg']},林:{r:'COO',d:'受託制作と運営',o:['prio','sG','sH','sA','sR'],k:['ask','sales']},乾:{r:'CMO',d:'広報とホームページ',o:['prio','sH','sG','sA','sR'],k:['web','ent']},若狭:{r:'CSO',d:'計画・目標とKiite',o:['prio','sG','sA','sH','sR'],k:['rec','shop']},大山:{r:'CSTO',d:'アプリと技術',o:['prio','sA','sG','sH','sR'],k:['reg','ret']},梅谷:{r:'広報',d:'広報・SNS（乾さんと一緒に）',o:['prio','sH','sG','sA','sR'],k:['web','ent']}};
+const ROLE={小西:{r:'CEO',d:'全体と最終判断',o:['prio','sG','sA','sH','sR'],k:['ent','reg']},林:{r:'COO',d:'受託制作と運営',o:['prio','sG','sH','sA','sR'],k:['ask','sales']},乾:{r:'CMO',d:'広報とホームページ',o:['prio','sH','sG','sA','sR'],k:['web','ent']},若狭:{r:'CSO',d:'計画・目標とKiite',o:['prio','sG','sA','sH','sR'],k:['rec','shop']},大山:{r:'CSTO',d:'アプリと技術',o:['prio','sA','sG','sH','sR'],k:['reg','ret']},梅谷:{r:'CCO',d:'広報・SNS（乾さんと一緒に）',o:['prio','sH','sG','sA','sR'],k:['web','ent']}};
 const RESP={小西:{f:'小西琉偉',s:['関西ビジコン'],g:['関西ビジコン エントリー40人','VAVEL 登録300人・月100人','振り返り6回']},林:{f:'林和樹',s:['ACTION U HP'],g:['受託210万円・3件','満足度4.5・事例3件']},乾:{f:'乾晟眞',s:['VAVEL HP','神楽坂HP'],g:['Instagram 1,000人・月3件','VAVEL NPS +30']},若狭:{f:'若狭康喜',s:['Kiite'],g:['導入3店舗','自己解決率80%']},大山:{f:'大山伊吹',s:['VAVEL アプリ'],g:['7日継続率30%','仕組みの自動化']},梅谷:{f:'梅谷',s:['広報・SNS'],g:[]}};
 function drawR(){const v=vw(),c=(n,top)=>{const x=ROLE[n],y=RESP[n];return`<div class="${top?'rm':'rc'}${n===v?' me':''}"><span class="mu">${x.r}</span><b class="n">${esc(y.f)}</b><div>${esc(x.d)}</div><ul><li>担当：${y.s.map(esc).join('・')}</li>${y.g.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></div>`};const TOP=['小西','林'];$('rmT').innerHTML=TOP.map(n=>c(n,1)).join('');$('rmL').innerHTML=WHO.filter(n=>!TOP.includes(n)).map(n=>c(n)).join('');$('rs-sR').textContent=ROLE[v]?ROLE[v].r+'の範囲が光ります':''}
 let view='';const vw=()=>(ME().owner&&view)||(ROLE[who]?who:'小西');
@@ -548,7 +556,7 @@ async function talkClick(t,d,e){
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#mnu,[data-mo]'))closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function go(){const h=location.hash.slice(1),ch=h.startsWith('ch-')?h.slice(3):'',wl=h==='wall'||h==='mini',v=ch?'today':wl?'mini':['today','inbox','sites','tasks','cal','plan','inv','setup','mini'].includes(h)?h:'today';document.body.classList.toggle('mini',h==='mini'||wl);document.body.classList.toggle('wall',wl);if(wl)mini();document.querySelectorAll('section.v').forEach(x=>x.hidden=x.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));closeM();scrollTo(0,0);if(v==='cal')calUI()}
+function go(){const h=location.hash.slice(1),ch=h.startsWith('ch-')?h.slice(3):'',wl=h==='wall'||h==='mini',v=ch?'today':wl?'mini':['today','inbox','sites','tasks','cal','plan','inv','setup','mini','notes'].includes(h)?h:'today';document.body.classList.toggle('mini',h==='mini'||wl);document.body.classList.toggle('wall',wl);if(wl)mini();document.querySelectorAll('section.v').forEach(x=>x.hidden=x.id!=='v-'+v);document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));closeM();scrollTo(0,0);if(v==='cal')calUI();ntSave();if(v==='notes')ntUI()}
 addEventListener('hashchange',go);
 let numSite;
 document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
@@ -937,7 +945,7 @@ let npDone=0;function npRows(){const M=PV.mail,L=PV.letus,A=M&&!M.none?M.L:[],B=
  const R=[...SR,...A.filter(x=>!isGone(nKey(x))).map(x=>{const lb=/TOEIC|IIBC/i.test((x.s||'')+(x.f||''))?'TOEIC':(x.t||'メール').replace('問い合わせ','問合せ');return`<div class="npi npm ${mtc(x)}${Date.now()-x.at<6*36e5?' nw':''}" data-nk="${nKey(x)}" data-mid="${esc(x.id||'')}" role="button" tabindex="0" aria-expanded="false"><button class="ndel" data-ngo="${nKey(x)}" aria-label="この通知を消す">×</button><span class="nh"><span class="tg">${esc(lb)}</span><span class="tm">${tm(x.at)}</span></span><b>${esc(x.s)}</b><span class="su">${x.nx?'<em class="nxa">次：'+esc(x.nx)+'</em>':''}${esc(x.f||'')}</span><div class="npb" hidden>${mDetail(x)}<p class="npbh">本文</p><div class="npbt">${x.b?esc(x.b):'本文はまだ読み込まれていません（15分以内に入ります）。'}</div><div class="npact"><button class="b s npai" data-ai="mail|${esc(x.id||'')}">✦ AIに聞く</button><a class="b s npg" href="https://mail.google.com/mail/u/0/#inbox/${esc(x.id||'')}" target="_blank" rel="noopener">Gmailで開いて返信</a></div></div></div>`}),
  ...B.filter(x=>!isGone(nKey(x))&&x.at>Date.now()-6*36e5).map(x=>{const n=Math.ceil((x.at-Date.now())/864e5),k=nKey(x);const dd=new Date(x.at);return`<div class="npi npm t-letus${n<=2?' nw':''}" data-nk="${k}" data-mid="${k}" role="button" tabindex="0" aria-expanded="false"><button class="ndel" data-ngo="${k}" aria-label="この通知を消す">×</button><span class="nh"><span class="tg">LETUS</span><span class="tm">${tm(x.at)}まで</span></span><b>${esc(x.s)}</b><span class="su">${n<=0?'今日まで':'あと'+n+'日'}${x.c?'・'+esc(x.c):''}</span>${tmUI(k,x.s,0)}<div class="npb" hidden><div class="npdo"><b>やること：課題を仕上げて LETUS に出す</b><ul><li>締切：${dd.getMonth()+1}/${dd.getDate()}（${'日月火水木金土'[dd.getDay()]}）${dd.getHours()}:${String(dd.getMinutes()).padStart(2,'0')}（${n<=0?'今日まで':'あと'+n+'日'}）</li>${x.c?`<li>科目：${esc(x.c)}</li>`:''}<li>LETUS で課題の説明と提出の形式（PDF・文字数など）を確かめる</li><li>「勉強を始める」でタイマーを動かして取りかかる</li></ul></div><div class="npact"><button class="b s npai" data-ai="letus">✦ AIに聞く</button><a class="b s npg" href="https://letus.ed.tus.ac.jp/" target="_blank" rel="noopener">LETUSを開く</a></div></div></div>`})];
  const op=document.querySelector('#npL .npm[aria-expanded=true]')?.dataset.mid;$('npL').innerHTML=R.join('')||'<p class="np0">いま知らせることはありません。</p>';if(op){const r=document.querySelector(`#npL .npm[data-mid="${CSS.escape(op)}"]`);if(r){r.querySelector('.npb').hidden=false;r.setAttribute('aria-expanded','true')}}$('npC').textContent=R.length;$('npN').textContent=R.length?`新しい通知が ${R.length} 件あります`:'通知はありません'}
-function npShow(){if(npDone)return;const d=$('npop');if(!d)return;npRows();if(!isMine()&&$('npC').textContent==='0')return;npDone=1;try{d.showModal()}catch(e){d.setAttribute('open','')}}
+function npShow(){if(npDone||location.hash==='#notes'||document.querySelector('dialog[open]'))return;const d=$('npop');if(!d)return;npRows();if(!isMine()&&$('npC').textContent==='0')return;npDone=1;try{d.showModal()}catch(e){d.setAttribute('open','')}}
 document.addEventListener('click',e=>{if(e.target.closest('#npop .npx,#npop .npok')||e.target.id==='npop')$('npop').close()});
 const npTog=r=>{const b=r.querySelector('.npb');if(!b)return;const o=b.hidden;document.querySelectorAll('#npL .npb').forEach(x=>{x.hidden=true;x.closest('.npm')?.setAttribute('aria-expanded','false')});b.hidden=!o;r.setAttribute('aria-expanded',String(o));if(o)r.scrollIntoView({block:'nearest',behavior:'smooth'})};
 document.addEventListener('click',e=>{const r=e.target.closest('#npL .npm');if(!r||e.target.closest('a,.npb'))return;npTog(r)});
@@ -951,7 +959,7 @@ function pvUI(){const M=PV.mail,L=PV.letus;try{const n=PV.ent?.L?.[0]?.n;if(n!=n
  if($('mcL')){$('mcL').hidden=!L||L.none;if(L){$('mnLn').textContent=L.none?'':L.L.length+'件';$('mnLe').innerHTML=L.none?'<p class="mu">まだつながっていません。</p>':L.L.map(x=>{const d=new Date(x.at),n=Math.ceil((x.at-Date.now())/864e5);return `<div class="mi${n<=2?' u':''}"><b>${n<=0?'今日':'あと'+n+'日'}　${esc(x.s)}</b><span class="mu">${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}${x.c?'・'+esc(x.c):''}</span></div>`}).join('')||'<p class="mu">2週間以内の課題はありません。</p>'}}}
 setInterval(()=>{if(document.body.classList.contains('mini'))mini()},60000);
 function extBoot(){db.doc('corp/main').onSnapshot(s=>{CP=s.data()||{};cpUI()},()=>{});const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);draw()},()=>{});
- pvBoot();sub('tcal',o=>TC=o);sub('evp',o=>{EVP=o;evUI()});window.auTestEV=o=>{EVP=o;evUI()};sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
+ pvBoot();sub('tcal',o=>TC=o);sub('notes',o=>{NT=o;ntUI()});sub('evp',o=>{EVP=o;evUI()});window.auTestEV=o=>{EVP=o;evUI()};sub('plans',o=>PL=o);sub('steps',o=>STP=o);sub('inv',o=>INV=o);db.doc('invset/main').onSnapshot(s=>{IST=s.data()||{};isUI()},()=>{});teamUI()}
 /* ===== ここまで ===== */
 
 
@@ -972,7 +980,50 @@ function dashUI(){const D=$('dash');if(!D)return;const mine=isMine(),now=new Dat
  const OP=dFold(),run=!!(STM&&STM.t0),tg=[mine&&['dSt','◷ 勉強タイマー'],mine&&['dPr','▤ 今日の勉強'],['dEv','▦ イベント・締切']].filter(Boolean);
  const isO=id=>OP[id]||(id==='dSt'&&run);
  const wrap=(id,html)=>html?html.replace('<section class="dc" id="'+id+'"','<section class="dc dfold" id="'+id+'"'+(isO(id)?'':' hidden')):'';
- D.innerHTML=`<div class="dhd"><p>${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h1>おつかwhichです</h1></div><div class="dtg" role="group" aria-label="開くもの">${tg.map(([id,l])=>`<button type="button" class="dtb" data-dtg="${id}" aria-pressed="${!!isO(id)}">${l}${id==='dSt'&&run?' <i>計測中</i>':''}</button>`).join('')}</div><div class="dg${mine?'':' mem'}">${sum}${nf}${wrap('dSt',st)}${wrap('dPr',pr)}${wrap('dEv',ev)}</div>`.replace('おつかwhichです',`おつかれさまです、${esc(me==='小西'?'CEO':me+'さん')}`)}
+ D.innerHTML=`<div class="dhd"><p>${now.getMonth()+1}月${now.getDate()}日（${wd}）</p><h1>おつかwhichです</h1></div><div class="dtg" role="group" aria-label="開くもの">${left(DEAD)>=0?'<button type="button" class="dtb" data-ent>◆ ビジコンにエントリー</button>':''}${tg.map(([id,l])=>`<button type="button" class="dtb" data-dtg="${id}" aria-pressed="${!!isO(id)}">${l}${id==='dSt'&&run?' <i>計測中</i>':''}</button>`).join('')}</div><div class="dg${mine?'':' mem'}">${sum}${nf}${wrap('dSt',st)}${wrap('dPr',pr)}${wrap('dEv',ev)}</div>`.replace('おつかwhichです',`おつかれさまです、${esc(me==='小西'?'CEO':me+'さん')}`)}
+/* ===== 関西ビジコンのエントリー（フォームは1人1回・Googleログインが必要なので、別のタブで開く） ===== */
+const ENF='https://docs.google.com/forms/d/e/1FAIpQLSdRaUe1ZkP7J5ZF6O3Ga1jhA9uwF6EfLNX26896tzJ9mbqWdQ/viewform';
+const enMsg=()=>`関西学生ビジネスコンテスト2027のエントリーはこちら！\n参加費無料・1人からOK・企画書はまだなくて大丈夫。1分で終わります。\n締切：${md(DEAD)}\n${ENF}`;
+function enOpen(){const r=left(DEAD),e=entN(),d=$('enD');
+ $('enB').innerHTML=(r<0?`<p>${md(DEAD)}で締め切りました。</p>`:`<p class="enD1">${r?`締切まで あと<b>${r}</b>日（${md(DEAD)}）`:'<b>今日が締切</b>です'}${e!=null?`<span class="mu">いま${esc(String(e).replace('件','人'))}／目標40人</span>`:''}</p><ul class="enU"><li>高校生・大学生、1〜5人のチーム</li><li>参加費は無料、企画書はまだいらない</li><li>1人1回だけ。Googleのログインが必要</li></ul><a class="b k" href="${ENF}" target="_blank" rel="noopener">自分がエントリーする</a><p class="mu">友だちを誘うときは、本人のスマホから出してもらってください。</p><button type="button" class="b s" id="enC">友だちに送る文をコピー</button>`)+'<button type="button" class="b s" id="enX">閉じる</button>';
+ if(!d.open)d.showModal()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ent],#enC,#enX');if(!b)return;
+ if(b.id==='enX')return $('enD').close();
+ if(b.id==='enC'){try{await navigator.clipboard.writeText(enMsg());b.textContent='コピーしました'}catch(x){b.outerHTML=`<textarea readonly rows="6" style="font-size:16px;width:100%">${esc(enMsg())}</textarea>`}return}
+ enOpen()});
+
+/* ===== ノート（メンバー全員で共有。保存先は notes） ===== */
+let NT={},ntCur='',ntAt=0,ntTm=0,ntDirty=false,ntRun=Promise.resolve(),ntArm=0;
+const ntMe=()=>who||(own?'小西':''),ntSt=t=>$('ntZ').textContent=t,ntSite=id=>S.find(x=>x.id===id)?.n||'';
+const ntDay=t=>{const d=new Date(t);return ymd(d)===ymd(new Date())?String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):md(ymd(d))};
+function ntFill(){const x=NT[ntCur]||{};$('ntT').value=x.t||'';$('ntC').value=x.b||'';$('ntS').value=x.s||'';ntAt=x.at||0;$('ntP').setAttribute('aria-pressed',String(!!x.pin));ntSt(x.at?`${x.ed||x.by||''}・${ntDay(x.at)}に保存`:'')}
+function ntUI(){if($('v-notes').hidden)return;
+ if(!$('ntS').options.length)$('ntS').innerHTML='<option value="">全体</option>'+S.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('');
+ const q=$('ntQ').value.trim().toLowerCase(),A=Object.entries(NT).filter(([,x])=>!q||((x.t||'')+(x.b||'')+(x.by||'')+ntSite(x.s)).toLowerCase().includes(q)).sort((a,b)=>(b[1].pin?1:0)-(a[1].pin?1:0)||b[1].at-a[1].at);
+ $('ntA').innerHTML=A.map(([id,x])=>`<button type="button" class="ntR" data-nt="${esc(id)}"${id===ntCur?' aria-current="true"':''}><b>${x.pin?'<em>固定</em>':''}${esc(x.t||'題名なし')}</b><span>${esc((x.b||'').replace(/\s+/g,' ').slice(0,60))}</span><small>${esc([x.ed||x.by,ntDay(x.at),ntSite(x.s)].filter(Boolean).join('・'))}</small></button>`).join('')||`<p class="mu">${q?'見つかりませんでした。':'まだノートはありません。'}</p>`;
+ if(ntCur&&!ntDirty&&(NT[ntCur]?.at||0)>ntAt&&!['ntT','ntC'].includes(document.activeElement?.id))ntFill();
+ $('ntE').hidden=!ntCur;$('ntO').hidden=!!ntCur;$('v-notes').classList.toggle('op',!!ntCur)}
+async function ntOpen(id){await ntSave();ntCur=id;ntArm=0;$('ntD').textContent='消す';if(id)ntFill();ntUI()}
+function ntTouch(){if(!ntCur)return;ntDirty=true;ntSt('入力中…');clearTimeout(ntTm);ntTm=setTimeout(ntSave,900)}
+function ntSave(){clearTimeout(ntTm);if(!ntDirty||!ntCur)return ntRun;
+ const id=ntCur,v={t:$('ntT').value.trim(),b:$('ntC').value,s:$('ntS').value,pin:$('ntP').getAttribute('aria-pressed')==='true'};ntDirty=false;
+ if(!v.t&&!v.b&&!NT[id])return ntRun;
+ return ntRun=ntRun.then(async()=>{const me=ntMe(),base=ntAt,now=Date.now();let two=0;
+  const ok=await save(async()=>{const r=db.doc('notes/'+id),c=await r.get(),d=c.exists?c.data():null;
+   if(d&&base&&d.at>base){two=1;NT={...NT,[id]:d};await db.doc('notes/'+uid('n')).set({...v,t:(v.t||'題名なし')+'（控え）',by:me,ed:me,ca:now,at:now});return}
+   const x={...v,by:d?.by||me,ed:me,ca:d?.ca||now,at:now};if(id===ntCur)ntAt=now;d?await r.update(x):await r.set(x)});
+  if(id!==ntCur)return;
+  if(!ok){ntDirty=true;ntAt=base;ntSt('保存できていません');return}
+  if(two){say('ほかの人も直していたので、あなたの分は「控え」に残しました');ntAt=0;if(!ntDirty)ntFill();return}
+  if(!ntDirty)ntSt('保存しました')})}
+$('ntN').onclick=async()=>{await ntOpen(uid('n'));$('ntT').focus()};
+$('ntX').onclick=()=>ntOpen('');$('ntQ').oninput=()=>ntUI();$('ntT').oninput=$('ntC').oninput=$('ntS').onchange=ntTouch;
+$('ntP').onclick=e=>{const b=e.currentTarget;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));ntTouch()};
+$('ntD').onclick=async e=>{const b=e.currentTarget;if(!ntArm){ntArm=1;b.textContent='もう一度押すと消えます';setTimeout(()=>{ntArm=0;b.textContent='消す'},4000);return}
+ const id=ntCur;clearTimeout(ntTm);ntDirty=false;await ntRun;if(!NT[id]||await save(()=>db.doc('notes/'+id).delete())){const o={...NT};delete o[id];NT=o;say('消しました');ntOpen('')}};
+$('ntA').onclick=e=>{const b=e.target.closest('[data-nt]');if(b)ntOpen(b.dataset.nt)};
+addEventListener('beforeunload',e=>{if(ntDirty){ntSave();e.preventDefault()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ntSave()});
 function dFold(){try{return JSON.parse(localStorage.auDash||'{}')}catch(e){return{}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dtg]');if(!b)return;const o=dFold(),id=b.dataset.dtg,c=$(id),on=c?c.hidden:!o[id];o[id]=on;try{localStorage.auDash=JSON.stringify(o)}catch(x){}if(c){c.hidden=!on;if(on)c.scrollIntoView({behavior:'smooth',block:'nearest'})}b.setAttribute('aria-pressed',String(on))});
 document.addEventListener('click',e=>{const a=e.target.closest('#dash [data-dnp],#dash [data-dnk],#dash [data-dgo]');if(!a||e.target.closest('.tmw button'))return;
@@ -1403,5 +1454,19 @@ html[data-theme=dark] .corp,html[data-theme=dark] .v .card{box-shadow:none!impor
 .v .b.s[aria-pressed=true],.v .b.s.on{background:var(--a-blue)!important;color:#fff!important;box-shadow:none!important}
 .ent{color:var(--a-red)!important;font-weight:600!important}
 #v-sites .rb{background:var(--a-card)!important}
+/* ノートとエントリー */
+.ntI{margin:0 0 16px}.ntG{display:grid;grid-template-columns:320px minmax(0,1fr);gap:16px;align-items:start}
+.ntH{display:grid;gap:8px;margin-bottom:12px}#ntA{display:grid;gap:8px}
+#v-notes input,#v-notes textarea,#v-notes select{font-size:16px;background:var(--a-card2);color:var(--a-t0);border:1px solid var(--a-sep);border-radius:10px;padding:10px 12px;min-height:44px;width:100%;box-sizing:border-box}
+.ntR{display:grid;gap:3px;text-align:left;width:100%;min-height:44px;padding:12px 14px;border:1px solid transparent;border-radius:12px;background:var(--a-card);color:var(--a-t0);cursor:pointer}
+.ntR b{font-size:16px}.ntR em{font-style:normal;font-size:12px;color:var(--a-blue);margin-right:6px}.ntR span,.ntR small{font-size:13px;color:var(--a-t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ntR span:empty{display:none}.ntR[aria-current]{border-color:var(--a-blue)}
+.ntE{background:var(--a-card);border-radius:16px;padding:16px;display:grid;gap:10px}.ntE[hidden],.ntO[hidden]{display:none}
+.ntB{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:24px}#ntX{display:none}
+#v-notes #ntT{font-size:20px;font-weight:700}#v-notes #ntC{min-height:46vh;line-height:1.8;resize:vertical}
+.ntF{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.ntF label{display:grid;gap:4px;font-size:13px;flex:1 1 200px}
+.ntO{padding:40px 16px;text-align:center}
+#enD{border-radius:18px;border:0;background:var(--a-card);color:var(--a-t0)}#enD h2{margin:0 0 12px;font-size:22px}#enB{display:grid;gap:12px}#enB p,#enB ul{margin:0}.enU{padding-left:1.2em;line-height:1.8}.enD1{font-size:17px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.enD1 b{font-size:24px;color:var(--a-red);margin:0 3px}
+@media(max-width:760px){.ntG{grid-template-columns:minmax(0,1fr)}.op .ntL,.op .ntI,.ntO{display:none}#ntX{display:inline-flex}#v-notes #ntC{min-height:34vh}#v-notes{padding-bottom:96px}.ntF label{flex-basis:100%}}
+#enB .b{border-radius:999px;min-height:48px}#enB .b.k{background:var(--a-blue);border-color:var(--a-blue);color:#fff}#enB .b.s{border-color:var(--a-sep);background:var(--a-card2);color:var(--a-t0)}
 </style>
 </body></html>

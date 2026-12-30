@@ -39,6 +39,7 @@
 | `#cal` | 予定。自分だけの予定と、みんなに共有した予定 | `calUI` `calItems` |
 | `#tasks` | タスク | `tasks` `trow` |
 | `#inbox` | 各サイト・アプリへのお問い合わせ | `inbox` `allQ` |
+| `#notes` | ノート。メンバー全員で共有し、自動で保存される | `ntUI` `ntSave` |
 | `#sites` | 閲覧数や登録者などの数字 | `detail` `stat` |
 | `#plan` | 長期計画、短期計画、会社にする計画（パソコンだけ） | `plan` `cpUI` |
 | `#inv` | 見積書・請求書・納品書・領収書（パソコンだけ） | `invList` `ivOpen` `ivPrint` |
@@ -47,17 +48,18 @@
 
 ## 仕組み
 
-- 役割：小西 CEO、林 COO、乾 CMO、若狭 CSO、大山 CSTO、梅谷 広報。ログインした人で見える内容が変わる（`ROLE` `RESP` `OWN` `isMine`）。
+- 役割：小西 CEO、林 COO、乾 CMO、若狭 CSO、大山 CSTO、梅谷 CCO（広報）。ログインした人で見える内容が変わる（`ROLE` `RESP` `OWN` `isMine`）。
 - やることの順番は `prio()` が決める。1＝緊急、2＝早めに、3＝見ておく。
 - 画面側は `db.doc('tasks/...')` のように書く。`au-fb.js` が Firebase の実際の場所に置き換える。
   - ふつうのデータ → `aus/ws/...`
   - 本人だけのデータ（`priv/`） → `ausPriv/自分のID/...`
   - メンバー（`members`） → `ausMembers/...`
-- 主なデータ：`tasks` タスク、`inq` お問い合わせの対応状況、`metrics` 数字、`goals` `glog` 目標と記録、`plans` `steps` 計画、`inv` `invset` 書類、`corp` 会社にする計画、`tcal` 共有した予定、`evp` イベント提案、`settings` 設定。
+- 主なデータ：`tasks` タスク、`inq` お問い合わせの対応状況、`metrics` 数字、`goals` `glog` 目標と記録、`plans` `steps` 計画、`inv` `invset` 書類、`corp` 会社にする計画、`tcal` 共有した予定、`evp` イベント提案、`notes` ノート、`settings` 設定。
 - 外の数字やお問い合わせは、このリポジトリの外にある集計係（Google Apps Script）が集めて Firebase に入れる。
 
 ## 直す前に知っておくこと
 
+- **関西ビジコンのエントリー**は `enOpen()` が案内を出し、Googleフォーム（`ENF`）を別のタブで開く。フォームは1人1回・ログインが必要なので、画面に埋め込まない。締切（`DEAD`）を過ぎるとホームのボタンは消える。
 - **見た目の指定は何層にも重なっている。** 後ろの「Apple風」の指定が `!important` で前の指定を上書きしている。色が変わらないときは、`index.html` の後半を先に見る。
 - **チャット機能は廃止済み。** `talk` `openCh` `subM` などは先頭の `return` で止めてある。復活させない。
 - **「若狭」キャラの表示も廃止済み。** ただし `wkPlan()` は `#mini` でまだ使っているので、消さない。
