@@ -398,7 +398,7 @@ let toastT;function say(t){$('tip').textContent=t;$('tip').hidden=false;$('tip')
 async function save(fn){if(!db){say('いまは保存できません');return false}try{await fn();return true}catch(e){say(e.code==='invalid_argument'?'編集できる権限がありません':'保存できませんでした。もう一度お試しください');return false}}
 async function put(path,data){const r=db.doc(path),s=await r.get();return s.exists?r.update(data):r.set(data)}
 async function boot(){db=await claude.use('db');if(!db){err.db='保存した内容を開けません。';draw();return}
- const bad=()=>{err.db='保存した内容を読み込めませんでした。';draw()},to=setTimeout(()=>{if(!dbOK)bad()},10000);
+ const bad=()=>{err.db='保存した内容を読み込めませんでした。';draw()},to=setTimeout(async()=>{if(dbOK)return;try{const x=await db.doc('settings/main').get();if(!x.metadata.fromCache){dbOK=true;delete err.db;draw();return}}catch(e){}bad()},4000);
  const sub=(c,f)=>db.collection(c).onSnapshot(s=>{const o={};s.docs.forEach(d=>o[d.id]=d.data());f(o);if(!s.metadata.fromCache){dbOK=true;clearTimeout(to);delete err.db}draw()},bad);
  let first=1;sub('metrics',o=>M=o);sub('tasks',o=>T=o);sub('snz',o=>Z=o);sub('goals',o=>G=o);sub('glog',o=>GL=o);ident();extBoot();
  sub('inq',o=>{META=o;manual=Object.entries(o).filter(([,m])=>m.man).map(([id,m])=>({id,man:1,site:m.site,name:m.name,c:m.c,text:m.text,d:m.d}))});
@@ -1597,5 +1597,7 @@ a.dsr{text-decoration:none;color:inherit}
 body:has(#v-ai:not([hidden])) #aiFab{display:none!important}@media(max-width:760px){.wi{padding:14px 16px;gap:12px}.tabs .ln{display:none}}
 /* タブレット：メニューはスマホと同じく下に置く */
 @media(min-width:761px) and (max-width:1023px){.tabs{position:fixed!important;z-index:6;left:0;right:0;top:auto;bottom:0;height:60px;gap:0;padding-bottom:env(safe-area-inset-bottom)}.tabs .ng,.tabs .ln{display:none!important}.tabs a .sh2{display:inline!important}.tabs a{padding:0 2px}#bdg,#ntJ{position:absolute;top:4px;left:calc(50% + 8px)}.thB{margin-left:auto}body:not(.wall)>main{padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+/* 計測中の表示と、右下のClaudeを重ねない */
+@media(min-width:1024px){body:has(#v-notes:not([hidden])) .tmchip{right:150px!important;left:auto!important;bottom:26px!important}}
 </style>
 </body></html>
