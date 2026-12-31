@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><script>try{document.documentElement.dataset.theme=localStorage.auTheme||"dark";document.documentElement.dataset.fz=localStorage.auFz||""}catch(e){document.documentElement.dataset.theme="dark"}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="仕事スペース">
+<html lang="ja"><head><script>if(navigator.standalone===true)document.documentElement.classList.add("ios");try{document.documentElement.dataset.theme=localStorage.auTheme||"dark";document.documentElement.dataset.fz=localStorage.auFz||""}catch(e){document.documentElement.dataset.theme="dark"}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="仕事スペース">
 <title>ACTION U 仕事スペース</title>
 <meta name="robots" content="noindex,nofollow"><link rel="manifest" id="mf" href="manifest.json"><script>if(location.hash.startsWith("#wall~l=")){try{let b=location.hash.slice(8).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";localStorage.setItem("auLetus",JSON.stringify({t:new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0))),at:Date.now()}))}catch(e){}history.replaceState(null,"","#wall")}if(location.hash==="#mini"||location.hash==="#wall"){document.getElementById("mf").href="manifest-mini.json";document.title="やること"}</script><meta name="theme-color" content="#1c1c1e"><link rel="apple-touch-icon" href="i/icon-180.png?v=3"><script>addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.auIns=e;dispatchEvent(new Event("auins"))})</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
@@ -72,7 +72,7 @@ html body #v-today .rb{margin-bottom:1vh}
 .tclk .tn{fill:#fff;font:800 26px Archivo,sans-serif;text-anchor:middle}
 .tclk .tu{fill:#aaa;font:700 9px sans-serif;text-anchor:middle}
 .tmw{gap:14px}
-</style></head><body>
+</style></head><body><div id="edT" aria-hidden="true"></div>
 <style>
 .hd{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ink)}
 .hd .wrap{display:flex;align-items:center;gap:28px;height:64px}
@@ -1998,6 +1998,8 @@ main{scroll-behavior:auto!important;touch-action:pan-y pinch-zoom}#caG{touch-act
 #npop .npp{background:var(--a-card)!important;color:var(--a-t0)!important;border:0!important;box-shadow:0 12px 32px #0004!important}#npop .npp::before,#npop .npp::after{display:none!important}#npop h2{color:var(--a-t0)!important}#npop .npp p,#npop .npp small{color:var(--a-t1)!important}
 #npop .tg{flex:none!important}#npop .nh{flex-wrap:wrap;gap:6px 10px}#npop .nh .tm{white-space:normal!important;min-width:0;margin-left:0;overflow-wrap:anywhere}
 @media(max-width:1023px){html,body{background-color:var(--a-bg)!important}.hd{background:var(--a-card)!important}.hd::before{display:none!important}}
+/* iPhoneのホーム画面から開いたとき：上の端に「固定・不透明・10pxより高い」帯を置く。これが無いと、iOS 26以降が上のボタンの上までぼかす */
+#edT{display:none}@media(max-width:1023px){html.ios body:not(.wall,.mini)>#edT{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top));z-index:6;background:var(--a-card)}html.ios body:not(.wall,.mini)>.hd{padding-top:max(12px,env(safe-area-inset-top))}html.ios .hd .mdW{margin-top:4px}html.ios #nlB{align-self:center}#srB{height:44px;align-self:center}}
 
 /* 長い文 */
 .fo{display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}.fo.op{-webkit-line-clamp:none;display:block!important}.foB{border:0;background:none;color:var(--a-blue);font-weight:600;font-size:14px;line-height:1.4;font-family:inherit;min-height:44px;padding:0 4px;cursor:pointer;justify-self:start}
