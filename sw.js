@@ -21,5 +21,5 @@ self.addEventListener('notificationclick', e => {
 const OFF = '<!DOCTYPE html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>仕事スペース</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;text-align:center;background:#000;color:#fff;font-family:system-ui,sans-serif}h1{font-size:22px;margin:0}p{margin:0;color:#ccc}button{font:inherit;font-weight:700;min-height:48px;border:0;border-radius:999px;background:#0a84ff;color:#fff}</style><h1>電波がつながっていません</h1><p>つながったら、もう一度開いてください。</p><button onclick="location.reload()">もう一度開く</button></html>';
 self.addEventListener('fetch', e => {
   if (e.request.mode !== 'navigate') return;
-  e.respondWith(fetch(e.request).catch(() => new Response(OFF, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
+  e.respondWith(fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).catch(() => new Response(OFF, { headers: { 'Content-Type': 'text/html; charset=utf-8' } })));
 });
